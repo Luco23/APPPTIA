@@ -33,10 +33,6 @@
   </header>
 
   <main class="max-w-3xl mx-auto px-4 pt-6 space-y-6">
-    <div id="config-warning" class="hidden p-4 rounded-xl bg-amber-100 border border-amber-400 text-amber-950 text-xs">
-      Configura primero la variable <strong>APPS_SCRIPT_URL</strong> dentro de <code>panel.html</code> con la URL de tu aplicación web de Google Apps Script.
-    </div>
-
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
       <div class="bg-navy-900 text-ivory-50 rounded-xl p-4 border border-gold-500/30">
         <span class="block text-[11px] text-ivory-50/65">Aprobadas</span>
@@ -67,16 +63,9 @@
     const salesListEl = document.getElementById('sales-list');
     const refreshBtn = document.getElementById('refresh-btn');
 
-    if (!APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
-      document.getElementById('config-warning').classList.remove('hidden');
-      salesListEl.innerHTML = '<div class="bg-white p-5 rounded-xl border border-navy-900/10 text-sm">Pega tu URL de Google Apps Script en <code>APPS_SCRIPT_URL</code> para cargar los datos.</div>';
-    } else {
-      loadSales();
-    }
+    loadSales();
 
-    refreshBtn.addEventListener('click', () => {
-      if (APPS_SCRIPT_URL.startsWith('https://script.google.com/')) loadSales();
-    });
+    refreshBtn.addEventListener('click', loadSales);
 
     async function loadSales() {
       salesListEl.innerHTML = '<p class="text-sm text-navy-900/70">Actualizando ventas...</p>';
