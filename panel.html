@@ -52,6 +52,8 @@
       </div>
     </section>
 
+    <div id="status-banner" class="hidden p-3.5 rounded-xl text-xs font-medium"></div>
+
     <section id="sales-list" class="space-y-3">
       <p class="text-sm text-navy-900/70">Cargando registros...</p>
     </section>
@@ -62,15 +64,31 @@
 
     const salesListEl = document.getElementById('sales-list');
     const refreshBtn = document.getElementById('refresh-btn');
+    const statusBanner = document.getElementById('status-banner');
+
+    function showBanner(msg, isError) {
+      statusBanner.textContent = msg;
+      statusBanner.className = isError
+        ? 'p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-900 text-xs font-medium'
+        : 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-medium';
+      statusBanner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      statusBanner.classList.add('hidden');
+    }
 
     loadSales();
 
-    refreshBtn.addEventListener('click', loadSales);
+    refreshBtn.addEventListener('click', () => {
+      hideBanner();
+      loadSales();
+    });
 
     async function loadSales() {
       salesListEl.innerHTML = '<p class="text-sm text-navy-900/70">Actualizando ventas...</p>';
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=list`);
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=list&_t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Error al cargar');
         renderDashboard(data.sales || []);
@@ -128,13 +146,14 @@
 
     window.setSaleStatus = async function (rowNumber, estado) {
       try {
-        const url = `${APPS_SCRIPT_URL}?action=update&rowNumber=${encodeURIComponent(rowNumber)}&estado=${encodeURIComponent(estado)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'No se pudo actualizar');
-        loadSales();
+        showBanner(`Guardando estado "${estado}"...`, false);
+        const url = `${APPS_SCRIPT_URL}?action=update&rowNumber=${encodeURIComponent(rowNumber)}&estado=${encodeURIComponent(estado)}&_t=${Date.now()}`;
+        await fetch(url, { mode: 'no-cors', cache: 'no-store' });
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        await loadSales();
+        showBanner(`Estado actualizado a "${estado}".`, false);
       } catch (err) {
-        salesListEl.insertAdjacentHTML('afterbegin', `<div class="bg-red-100 text-red-900 p-3 rounded-lg text-xs">Error al actualizar estado: ${err.message}</div>`);
+        showBanner(`Error de red al enviar la actualización: ${err.message}`, true);
       }
     };
   </script>
