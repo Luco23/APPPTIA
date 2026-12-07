@@ -1,303 +1,1830 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Biblioteca Digital Pericial y Forense · T.S. Letty Córdova</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081B33'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23D4AF37' stroke-width='2.5'/%3E%3Cpath d='M32 14v32M22 20h20M16 26l6-6 6 6M36 26l6-6 6 6M14 26c0 4.5 3.5 8 8 8s8-3.5 8-8H14zm20 0c0 4.5 3.5 8 8 8s8-3.5 8-8H34zM24 46h16' fill='none' stroke='%23F5C451' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Biblioteca Digital de Trabajo Social Forense, Familiar y Pericial | T.S. Letty Cecilia Córdova Paladines</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081B33'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23D4AF37' stroke-width='2.5'/%3E%3Cpath d='M32 14v36M22 20h20M16 26l6-6 6 6M36 26l6-6 6 6M14 26c0 5 3.5 8 8 8s8-3 8-8H14zm20 0c0 5 3.5 8 8 8s8-3 8-8H34zM22 50h20' fill='none' stroke='%23F5C451' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#051224',
+              900: '#081B33',
+              800: '#0F2A4D',
+              700: '#173A68',
+            },
+            gold: {
+              600: '#B89222',
+              500: '#D4AF37',
+              400: '#F5C451',
+              100: '#FCF5E1',
+            },
+            ivory: {
+              50: '#FAF8F3',
+              100: '#F3EFE6',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 20px 50px -12px rgba(8, 27, 51, 0.14)',
+            'gold-glow': '0 10px 25px -5px rgba(212, 175, 55, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #081B33;
-      color: #F8FAFC;
-      line-height: 1.55;
-    }
-    .wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 28px 16px 56px;
-    }
-    .header {
-      text-align: center;
-      background: #0E2442;
-      border: 1.5px solid #D4AF37;
-      border-radius: 18px;
-      padding: 26px 20px;
-      margin-bottom: 22px;
-    }
-    .header small {
-      color: #F5C451;
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
-      font-weight: bold;
-      font-size: 11px;
-    }
-    .header h1 {
-      margin: 8px 0 6px;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 26px;
-      color: #FFFFFF;
-    }
-    .header p {
-      margin: 0;
-      color: #CBD5E1;
-      font-size: 14px;
+      background-color: #FAF8F3;
+      color: #081B33;
+      font-family: 'Inter', system-ui, sans-serif;
     }
 
-    .cards {
+    .tab-panel {
+      animation: fadeSlideIn 0.28s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .accordion-content {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .pkg-card {
-      background: #0E2442;
-      border: 1.5px solid rgba(212, 175, 55, 0.35);
-      border-radius: 14px;
-      padding: 16px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .pkg-card:hover {
-      transform: translateY(-2px);
-    }
-    .pkg-card.active {
-      border-color: #F5C451;
-      box-shadow: 0 0 0 2px rgba(245, 196, 81, 0.25);
-      background: #132F56;
-    }
-    .pkg-card h3 {
-      margin: 0 0 8px;
-      font-size: 15px;
-      color: #FFFFFF;
-    }
-    .pkg-card p {
-      margin: 0 0 12px;
-      font-size: 12px;
-      color: #CBD5E1;
-    }
-    .pkg-price {
-      font-weight: bold;
-      color: #F5C451;
-      font-size: 16px;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
     }
 
-    .form-box {
-      background: #0E2442;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 16px;
-      padding: 22px;
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
     }
-    .field {
-      margin-bottom: 14px;
+
+    .accordion-inner {
+      overflow: hidden;
     }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      color: #F5C451;
-      margin-bottom: 6px;
-    }
-    input, select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: #081B33;
-      color: #FFFFFF;
-      font-size: 14px;
-    }
-    .submit-btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #D4AF37, #F5C451);
-      color: #051224;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-    .status-msg {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      display: none;
-    }
-    .status-ok {
-      display: block;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid #4ADE80;
-      color: #DCFCE7;
-    }
-    .status-err {
-      display: block;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid #F87171;
-      color: #FEE2E2;
+
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="header">
-      <small>T.S. Letty Cecilia Córdova Paladines · Perito Judicial</small>
-      <h1>Selecciona tu Carpeta Digital ($18 USD)</h1>
-      <p>Acceso directo a Google Drive una vez verificado el pago.</p>
+<body class="bg-ivory-50 text-navy-900 antialiased selection:bg-gold-400/30 selection:text-navy-900">
+
+  <!-- NAVBAR FIJA -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/25 text-ivory-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3.5">
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-lg bg-navy-800 border border-gold-500/50 flex items-center justify-center text-gold-400 font-serif font-bold text-lg shadow-sm group-hover:border-gold-400 transition">
+            LC
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif text-sm sm:text-base font-semibold tracking-wide text-ivory-50">
+              T.S. Letty Córdova
+            </span>
+            <span class="block text-[11px] uppercase tracking-[0.16em] text-gold-400/90 font-medium">
+              Peritaje &amp; Trabajo Social Forense
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ivory-50/85">
+          <a href="#carpetas" class="hover:text-gold-400 transition py-1">3 Carpetas ($18 c/u)</a>
+          <a href="#autoridad" class="hover:text-gold-400 transition py-1">Hoja de Vida</a>
+          <a href="#catalogo" class="hover:text-gold-400 transition py-1">Contenido</a>
+          <a href="#pago" class="hover:text-gold-400 transition py-1">Adquirir</a>
+          <a href="#faq" class="hover:text-gold-400 transition py-1">Preguntas</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#pago" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-semibold text-sm shadow-gold-glow hover:brightness-105 transition">
+            <span>Acceso Drive · $18,00 USD</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-ivory-50 hover:text-gold-400 hover:bg-navy-800 transition">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div class="cards" id="cardsContainer"></div>
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-gold-500/20 px-4 pt-3 pb-5 space-y-2">
+      <a href="#carpetas" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">3 Carpetas Disponibles ($18 c/u)</a>
+      <a href="#autoridad" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">Hoja de Vida y Trayectoria</a>
+      <a href="#catalogo" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">Catálogo y Contenido</a>
+      <a href="#pago" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">Módulo de Pago ($18,00 USD)</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-50 hover:bg-navy-800 hover:text-gold-400 transition">Preguntas Frecuentes</a>
+      <div class="pt-2">
+        <a href="#pago" class="mobile-nav-link w-full flex items-center justify-center px-4 py-3 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-semibold text-sm">
+          Obtener Carpeta en Google Drive
+        </a>
+      </div>
+    </div>
+  </header>
 
-    <form class="form-box" onsubmit="submitSale(event)">
-      <div class="field">
-        <label for="carpetaSelect">Carpeta seleccionada</label>
-        <select id="carpetaSelect" onchange="syncCardSelection()">
-          <option value="forense">LIBROS DE TRABAJO SOCIAL FORENSE (25 Libros) — $18.00 USD</option>
-          <option value="familiar">LIBROS DE TRABAJO SOCIAL FAMILIAR: Teorías, Modelos de Intervención, Métodos de Investigación, Técnicas, Instrumentos (54 Libros) — $18.00 USD</option>
-          <option value="articulos">Artículos científicos sobre LA PRÁCTICA PERICIAL DEL TRABAJADOR SOCIAL FORENSE EN EL ÁMBITO JUDICIAL (~115 Artículos) — $18.00 USD</option>
-        </select>
+  <!-- HERO PRINCIPAL -->
+  <section id="inicio" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-ivory-50 overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-navy-700/40 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-gold-500/40 text-gold-400 text-xs font-medium tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+            3 Compilaciones Especializadas · Acceso Directo en Google Drive
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.15] tracking-tight text-ivory-50">
+            Biblioteca Digital de <span class="text-gold-400">Trabajo Social Forense, Familiar y Pericial</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-ivory-50/85 leading-relaxed max-w-2xl font-light">
+            Obras fundamentales y artículos científicos seleccionados por una Perito Judicial en ejercicio: <strong class="font-semibold text-ivory-50">Trabajo Social Forense (25 libros)</strong>, <strong class="font-semibold text-ivory-50">Trabajo Social Familiar (54 libros)</strong> y <strong class="font-semibold text-ivory-50">Práctica Pericial Judicial (~115 artículos científicos)</strong>.
+          </p>
+
+          <div class="grid sm:grid-cols-3 gap-3.5 pt-1">
+            <div class="bg-navy-800/70 border border-gold-500/20 rounded-xl p-3.5">
+              <p class="text-gold-400 font-serif font-bold text-xl">3 Carpetas</p>
+              <p class="text-xs text-ivory-50/75 mt-0.5">Adquiere cualquiera por $18,00 USD c/u</p>
+            </div>
+            <div class="bg-navy-800/70 border border-gold-500/20 rounded-xl p-3.5">
+              <p class="text-gold-400 font-serif font-bold text-xl">Google Drive</p>
+              <p class="text-xs text-ivory-50/75 mt-0.5">Compartida directo a tu correo Gmail</p>
+            </div>
+            <div class="bg-navy-800/70 border border-gold-500/20 rounded-xl p-3.5">
+              <p class="text-gold-400 font-serif font-bold text-xl">Pago Único</p>
+              <p class="text-xs text-ivory-50/75 mt-0.5">Sin mensualidades ni cargos ocultos</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
+            <a href="#carpetas" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-semibold text-base shadow-gold-glow hover:brightness-105 transition">
+              <span>Elegir Carpeta · $18,00 USD</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#catalogo" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-gold-500/40 text-ivory-50 hover:bg-navy-800/80 font-medium text-sm transition">
+              <span>Explorar Contenido Detallado</span>
+            </a>
+          </div>
+
+          <div class="pt-3 border-t border-ivory-50/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-ivory-50/80">
+            <span>Compilado por <strong class="text-gold-400 font-semibold">T.S. Letty Cecilia Córdova Paladines</strong></span>
+            <span class="hidden sm:inline text-gold-500/40">•</span>
+            <span>Perito del Consejo de la Judicatura (15 años de experiencia)</span>
+          </div>
+        </div>
+
+        <!-- TARJETA DINÁMICA DE LA CARPETA SELECCIONADA -->
+        <div class="lg:col-span-5">
+          <div class="bg-ivory-50 text-navy-900 rounded-2xl p-6 sm:p-8 shadow-editorial border border-gold-500/40 relative">
+            <div class="flex flex-wrap gap-1.5 mb-4 pb-3 border-b border-navy-900/10">
+              <button type="button" data-hero-pkg="forense" class="hero-pkg-pill flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition bg-navy-900 text-gold-400">
+                Forense (25)
+              </button>
+              <button type="button" data-hero-pkg="familiar" class="hero-pkg-pill flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition bg-navy-900/5 text-navy-800 hover:bg-navy-900/10">
+                Familiar (54)
+              </button>
+              <button type="button" data-hero-pkg="articulos" class="hero-pkg-pill flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition bg-navy-900/5 text-navy-800 hover:bg-navy-900/10">
+                Artículos (~115)
+              </button>
+            </div>
+
+            <div class="flex items-start justify-between gap-4 pb-5 border-b border-navy-900/10">
+              <div>
+                <span id="hero-card-badge" class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-600">Carpeta 01 · Edición Profesional</span>
+                <h2 id="hero-card-title" class="font-serif text-xl sm:text-2xl font-bold text-navy-900 mt-1 leading-snug">
+                  Libros de Trabajo Social Forense (25 Libros)
+                </h2>
+                <p class="text-xs text-navy-800/75 mt-1">Formato digital en carpeta organizada de Google Drive</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="block text-[11px] uppercase tracking-wider text-navy-800/65 font-semibold">Precio Único</span>
+                <span class="font-serif text-3xl font-bold text-navy-900">$18<span class="text-lg">,00</span></span>
+                <span class="block text-xs font-semibold text-gold-600">USD</span>
+              </div>
+            </div>
+
+            <ul id="hero-card-bullets" class="space-y-3 py-5 text-sm text-navy-900/90"></ul>
+
+            <a href="#pago" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-ivory-50 font-semibold text-sm transition shadow-md">
+              <span>Adquirir Esta Carpeta · $18,00 USD</span>
+              <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <p class="text-[11px] text-center text-navy-800/65 mt-3">
+              Confirmación directa por WhatsApp y correo electrónico automático
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: LAS 3 CARPETAS ESPECIALIZADAS -->
+  <section id="carpetas" class="py-16 sm:py-20 bg-ivory-100/80 border-b border-navy-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Promoción Independiente por Carpeta</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+          Elige la Carpeta Especializada para tu Práctica
+        </h2>
+        <p class="text-navy-800/80 mt-3 text-sm sm:text-base">
+          Cada carpeta tiene un valor único de <strong>$18,00 USD</strong> y se comparte directamente a tu cuenta de Google Drive. Haz clic en cualquiera para ver su contenido o pasar al pago.
+        </p>
       </div>
 
-      <div class="field">
-        <label for="clienteInput">Nombres y apellidos completos</label>
-        <input id="clienteInput" type="text" required placeholder="Ej. María José Pérez" />
+      <div class="grid lg:grid-cols-3 gap-6" id="folders-showcase-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: AUTORIDAD Y HOJA DE VIDA -->
+  <section id="autoridad" class="py-16 sm:py-24 bg-ivory-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Autoridad Académica y Pericial</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+          Respaldo de 15 Años en el Ámbito Judicial y Social
+        </h2>
+        <p class="text-navy-800/80 mt-3 text-base leading-relaxed">
+          Cada obra y artículo científico de estas compilaciones responde a criterios técnicos, jurídicos y humanos contrastados en procesos judiciales, protección de derechos y valoración pericial.
+        </p>
       </div>
 
-      <div class="field">
-        <label for="gmailInput">Correo Gmail (donde se compartirá la carpeta en Drive)</label>
-        <input id="gmailInput" type="email" required placeholder="tucorreo@gmail.com" />
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4 bg-navy-900 text-ivory-50 rounded-2xl p-6 sm:p-7 border border-gold-500/30 shadow-editorial">
+          <div class="mb-5">
+            <div id="portrait-container" class="relative aspect-[4/5] w-full rounded-xl overflow-hidden border-2 border-gold-500/60 bg-gradient-to-b from-navy-800 to-navy-950 shadow-lg group flex items-center justify-center">
+              <div id="portrait-fallback" class="text-center px-6 py-8">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-navy-900/90 border border-gold-500/50 flex items-center justify-center font-serif text-3xl font-bold text-gold-400 shadow-md">
+                  LC
+                </div>
+                <p class="font-serif text-base font-bold text-ivory-50 mt-4">T.S. Letty Cecilia Córdova Paladines</p>
+                <p class="text-xs text-gold-400/90 mt-1">Trabajadora Social &amp; Perito Judicial</p>
+              </div>
+              <img
+                id="author-photo"
+                src="foto-letty.jpg"
+                alt="T.S. Letty Cecilia Córdova Paladines"
+                onload="this.classList.remove('hidden'); document.getElementById('portrait-fallback').classList.add('hidden');"
+                onerror="this.classList.add('hidden'); document.getElementById('portrait-fallback').classList.remove('hidden');"
+                class="hidden absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/45 to-transparent p-3.5 pointer-events-none">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-gold-400 tracking-wide">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                  Perito Judicial · Macará, Loja
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5 pb-5 border-b border-gold-500/20">
+            <div class="w-11 h-11 rounded-xl bg-navy-800 border border-gold-500/50 flex items-center justify-center font-serif text-lg font-bold text-gold-400 shrink-0">
+              LC
+            </div>
+            <div>
+              <h3 class="font-serif text-lg font-bold text-ivory-50 leading-snug">
+                T.S. Letty Cecilia Córdova Paladines
+              </h3>
+              <p class="text-xs text-gold-400 font-medium mt-0.5">
+                Trabajadora Social &amp; Perito Judicial
+              </p>
+            </div>
+          </div>
+
+          <div class="py-5 space-y-3.5 text-sm border-b border-gold-500/20">
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-ivory-50/55 font-semibold">Cargo Principal</span>
+              <span class="text-ivory-50 font-medium">Perito del Consejo de la Judicatura (15 años de experiencia)</span>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-ivory-50/55 font-semibold">Ubicación</span>
+              <span class="text-ivory-50 font-medium">Macará, Loja, Ecuador</span>
+            </div>
+          </div>
+
+          <div class="pt-5">
+            <p class="text-xs text-ivory-50/75 italic leading-relaxed font-serif">
+              "El informe pericial social exige rigor metodológico, sensibilidad humana y absoluta claridad técnica al servicio de la justicia."
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-navy-900/10 shadow-editorial overflow-hidden">
+          <div class="bg-navy-900/5 border-b border-navy-900/10 p-2 sm:p-3 flex flex-wrap gap-2" role="tablist" aria-label="Secciones de la hoja de vida">
+            <button type="button" role="tab" aria-selected="true" data-cv-tab="formacion" class="cv-tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-navy-900 text-gold-400 shadow-sm">
+              Formación Profesional
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cv-tab="experiencia" class="cv-tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-navy-800 hover:bg-navy-900/10">
+              Experiencia Pericial e Institucional
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cv-tab="complementaria" class="cv-tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-navy-800 hover:bg-navy-900/10">
+              Formación Complementaria
+            </button>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div id="cv-panel-formacion" class="tab-panel space-y-4">
+              <div class="flex items-center justify-between border-b border-navy-900/10 pb-3">
+                <h3 class="font-serif text-xl font-bold text-navy-900">Formación Profesional y de Posgrado</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gold-100 text-gold-600 border border-gold-500/30">4 Titulaciones</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 pt-1">
+                <div class="p-4 rounded-xl bg-ivory-50 border border-navy-900/10">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Grado Universitario</span>
+                  <h4 class="font-serif font-bold text-navy-900 text-base mt-1">Licenciada en Trabajo Social</h4>
+                  <p class="text-sm text-navy-800/80 mt-1">Universidad Nacional de Loja</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-ivory-50 border border-navy-900/10">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Maestría</span>
+                  <h4 class="font-serif font-bold text-navy-900 text-base mt-1">Máster en Orientación Educativa Familiar</h4>
+                  <p class="text-sm text-navy-800/80 mt-1">Universidad Internacional de La Rioja</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-ivory-50 border border-navy-900/10">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Especialidad</span>
+                  <h4 class="font-serif font-bold text-navy-900 text-base mt-1">Especialista en Violencia Familiar y de Género</h4>
+                  <p class="text-sm text-navy-800/80 mt-1">Universidad Católica Santiago de Guayaquil</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-ivory-50 border border-navy-900/10">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Diplomado Forense</span>
+                  <h4 class="font-serif font-bold text-navy-900 text-base mt-1">Diplomada en Trabajo Social Forense</h4>
+                  <p class="text-sm text-navy-800/80 mt-1">Academia Mexicana para la Formación Forense, AC</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="cv-panel-experiencia" class="tab-panel hidden space-y-4">
+              <div class="flex items-center justify-between border-b border-navy-900/10 pb-3">
+                <h3 class="font-serif text-xl font-bold text-navy-900">Trayectoria Judicial y de Protección Social</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-navy-900 text-gold-400">15 Años</span>
+              </div>
+
+              <div class="space-y-3.5 pt-1">
+                <div class="p-4 rounded-xl bg-ivory-50 border-l-4 border-gold-500">
+                  <h4 class="font-serif font-bold text-navy-900 text-base">Perito del Consejo de la Judicatura</h4>
+                  <p class="text-sm text-navy-800/85 mt-1">
+                    Actuación pericial social en procesos judiciales, valoración sociofamiliar y emisión de informes técnicos especializados con 15 años de trayectoria.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-ivory-50 border border-navy-900/10">
+                  <h4 class="font-serif font-bold text-navy-900 text-base">Trabajadora Social — Centros de Protección de Derechos</h4>
+                  <p class="text-sm text-navy-800/85 mt-1">
+                    Intervención social especializada en <strong>MIES Loja</strong> y <strong>MIES Santa Elena</strong>, orientada a la restitución y garantía de derechos.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-ivory-50 border border-navy-900/10">
+                  <h4 class="font-serif font-bold text-navy-900 text-base">Centro de Acogimiento Institucional Macará — MIES Loja</h4>
+                  <p class="text-sm text-navy-800/85 mt-1">
+                    Atención técnica, seguimiento familiar y protección integral de niñas, niños y adolescentes en medida de acogimiento institucional en Macará, Loja.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div id="cv-panel-complementaria" class="tab-panel hidden space-y-4">
+              <div class="flex items-center justify-between border-b border-navy-900/10 pb-3">
+                <h3 class="font-serif text-xl font-bold text-navy-900">Formación Complementaria Especializada</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gold-100 text-gold-600 border border-gold-500/30">Enfoque Sistémico y Familiar</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 pt-1">
+                <div class="p-5 rounded-xl bg-ivory-50 border border-navy-900/10">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Orientación Familiar</span>
+                  <h4 class="font-serif font-bold text-navy-900 text-base mt-1">Consejeros Familiares</h4>
+                  <p class="text-sm text-navy-800/80 mt-1.5">Escuela Politécnica Nacional</p>
+                  <p class="text-xs text-navy-800/70 mt-2 leading-relaxed">
+                    Herramientas de acompañamiento, prevención y orientación en dinámicas y conflictos familiares.
+                  </p>
+                </div>
+
+                <div class="p-5 rounded-xl bg-ivory-50 border border-navy-900/10">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Intervención Terapéutica</span>
+                  <h4 class="font-serif font-bold text-navy-900 text-base mt-1">Socioterapia Sistémica</h4>
+                  <p class="text-sm text-navy-800/80 mt-1.5">Humanista Perú</p>
+                  <p class="text-xs text-navy-800/70 mt-2 leading-relaxed">
+                    Abordaje sistémico y relacional aplicado a contextos sociales complejos y procesos de reconstrucción familiar.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: CATÁLOGO Y CONTENIDO DE LAS 3 CARPETAS -->
+  <section id="catalogo" class="py-16 sm:py-24 bg-ivory-100/70 border-y border-navy-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Contenido Detallado en Google Drive</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+          Explora el Contenido de Cada Carpeta
+        </h2>
+        <p class="text-navy-800/80 mt-2 max-w-3xl text-sm sm:text-base">
+          Cambia entre las 3 pestañas para revisar los títulos y ejes temáticos de cada carpeta digital (<strong>$18,00 USD</strong> por carpeta).
+        </p>
       </div>
 
-      <div class="field">
-        <label for="paisInput">País</label>
-        <input id="paisInput" type="text" required value="Ecuador" />
+      <!-- Pestañas para ver el catálogo de cada una de las 3 carpetas -->
+      <div class="bg-white p-2 rounded-2xl border border-navy-900/10 shadow-sm flex flex-wrap gap-2 mb-8">
+        <button type="button" data-cat-tab="forense" class="catalog-tab-btn flex-1 min-w-[220px] px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition bg-navy-900 text-gold-400 shadow-sm text-left">
+          <span class="block text-[10px] uppercase tracking-wider opacity-80">Carpeta 01 · $18,00 USD</span>
+          <span>Trabajo Social Forense (25 Libros)</span>
+        </button>
+        <button type="button" data-cat-tab="familiar" class="catalog-tab-btn flex-1 min-w-[220px] px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition text-navy-800 hover:bg-navy-900/5 text-left">
+          <span class="block text-[10px] uppercase tracking-wider opacity-75">Carpeta 02 · $18,00 USD</span>
+          <span>Trabajo Social Familiar (54 Libros)</span>
+        </button>
+        <button type="button" data-cat-tab="articulos" class="catalog-tab-btn flex-1 min-w-[220px] px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition text-navy-800 hover:bg-navy-900/5 text-left">
+          <span class="block text-[10px] uppercase tracking-wider opacity-75">Carpeta 03 · $18,00 USD</span>
+          <span>Artículos Práctica Pericial (~115 Artículos)</span>
+        </button>
       </div>
 
-      <div class="field">
-        <label for="metodoInput">Método de pago</label>
-        <select id="metodoInput">
-          <option value="Transferencia">Transferencia bancaria</option>
-          <option value="Depósito">Depósito</option>
-          <option value="Western Union">Western Union</option>
-        </select>
+      <!-- PANEL CARPETA 1: 25 LIBROS FORENSE (CON BUSCADOR Y FILTROS ORIGINALES) -->
+      <div id="catalog-panel-forense" class="tab-panel">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-navy-900">
+              LIBROS DE TRABAJO SOCIAL FORENSE (25 Libros)
+            </h3>
+            <p class="text-navy-800/80 mt-1 max-w-2xl text-sm">
+              Explora los <strong>12 títulos principales</strong> destacados por área temática, además de <strong>13 libros complementarios</strong> incluidos en la misma carpeta por <strong>$18,00 USD</strong>.
+            </p>
+          </div>
+
+          <div class="w-full lg:w-80">
+            <label for="book-search" class="sr-only">Buscar libro por título o palabra clave</label>
+            <div class="relative">
+              <input
+                id="book-search"
+                type="text"
+                placeholder="Buscar título (ej. peritaje, abuso, penal)..."
+                class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-navy-900/15 text-sm text-navy-900 placeholder:text-navy-800/45 focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition"
+              />
+              <svg class="w-4 h-4 text-navy-800/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <button id="clear-search-btn" type="button" title="Limpiar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-navy-800/60 hover:text-navy-900 px-1.5 py-0.5">
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div id="category-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar libros por categoría">
+            <button type="button" data-category="Todos" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-navy-900 text-gold-400 shadow-sm">
+              Todos (12 destacados)
+            </button>
+            <button type="button" data-category="Peritaje y Judicial" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-navy-800 border border-navy-900/10 hover:border-gold-500/50">
+              Peritaje y Judicial
+            </button>
+            <button type="button" data-category="Violencia y Delitos Sexuales" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-navy-800 border border-navy-900/10 hover:border-gold-500/50">
+              Violencia y Delitos Sexuales
+            </button>
+            <button type="button" data-category="Niñez y Menores" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-navy-800 border border-navy-900/10 hover:border-gold-500/50">
+              Niñez y Menores
+            </button>
+          </div>
+
+          <p id="results-counter" class="text-xs sm:text-sm font-medium text-navy-800/75">
+            Mostrando 12 de 12 obras principales
+          </p>
+        </div>
+
+        <div id="books-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div id="empty-books-state" class="hidden bg-white rounded-2xl border border-dashed border-navy-900/20 p-10 text-center mt-4">
+          <p class="font-serif text-xl font-bold text-navy-900">No se encontraron libros con ese criterio</p>
+          <p class="text-sm text-navy-800/75 mt-1">Prueba con otra palabra clave o restablece los filtros para ver todos los títulos.</p>
+          <button id="reset-filters-btn" type="button" class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-navy-900 text-gold-400 text-sm font-semibold hover:bg-navy-800 transition">
+            Mostrar todos los libros
+          </button>
+        </div>
+
+        <div class="mt-10 rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-ivory-50 p-6 sm:p-8 border border-gold-500/40 shadow-editorial">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-xs font-semibold">
+                <span>+13 Libros Complementarios Incluidos</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50">
+                Total de 25 Obras Digitales de Trabajo Social Forense
+              </h3>
+              <p class="text-sm sm:text-base text-ivory-50/80 leading-relaxed">
+                Además de los 12 títulos principales listados arriba, esta carpeta incluye <strong>13 libros complementarios</strong> de consulta pericial y jurídica por el valor único de <strong>$18,00 USD</strong>.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <button type="button" onclick="choosePackageAndScroll('forense')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-sm shadow-gold-glow hover:brightness-105 transition whitespace-nowrap">
+                <span>Adquirir Carpeta Forense · $18,00 USD</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="field">
-        <label for="referenciaInput">Número de comprobante o MTCN</label>
-        <input id="referenciaInput" type="text" required placeholder="Ej. 8541528661" />
+      <!-- PANEL CARPETA 2: 54 LIBROS TRABAJO SOCIAL FAMILIAR -->
+      <div id="catalog-panel-familiar" class="tab-panel hidden">
+        <div class="mb-6">
+          <h3 class="font-serif text-2xl font-bold text-navy-900">
+            LIBROS DE TRABAJO SOCIAL FAMILIAR (54 Libros)
+          </h3>
+          <p class="text-navy-800/80 mt-1 max-w-3xl text-sm">
+            Compilación integral organizada en torno a <strong>Teorías, Modelos de intervención, Métodos de investigación, Técnicas e Instrumentos</strong> aplicados al trabajo social con familias.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="bg-white rounded-2xl p-6 border border-navy-900/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Eje Temático 01</span>
+              <h4 class="font-serif text-lg font-bold text-navy-900 mt-1">Teorías del Trabajo Social Familiar</h4>
+              <p class="text-sm text-navy-800/80 mt-2">Enfoques sistémicos, ecológicos, estructurales y contemporáneos para comprender la dinámica y estructura familiar.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-navy-900/5 text-xs font-semibold text-navy-900">Incluido en los 54 libros</div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-navy-900/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Eje Temático 02</span>
+              <h4 class="font-serif text-lg font-bold text-navy-900 mt-1">Modelos de Intervención</h4>
+              <p class="text-sm text-navy-800/80 mt-2">Intervención en crisis, orientación sociofamiliar, mediación, acompañamiento terapéutico y restitución de vínculos.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-navy-900/5 text-xs font-semibold text-navy-900">Incluido en los 54 libros</div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-navy-900/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Eje Temático 03</span>
+              <h4 class="font-serif text-lg font-bold text-navy-900 mt-1">Métodos de Investigación Familiar</h4>
+              <p class="text-sm text-navy-800/80 mt-2">Diseño metodológico, diagnóstico social, estudio de caso familiar y análisis cualitativo/cuantitativo.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-navy-900/5 text-xs font-semibold text-navy-900">Incluido en los 54 libros</div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-navy-900/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Eje Temático 04</span>
+              <h4 class="font-serif text-lg font-bold text-navy-900 mt-1">Técnicas de Abordaje Social</h4>
+              <p class="text-sm text-navy-800/80 mt-2">Visita domiciliaria, entrevista familiar, observación técnica y conducción de procesos socioeducativos.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-navy-900/5 text-xs font-semibold text-navy-900">Incluido en los 54 libros</div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-navy-900/10 shadow-sm flex flex-col justify-between sm:col-span-2 lg:col-span-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Eje Temático 05</span>
+              <h4 class="font-serif text-lg font-bold text-navy-900 mt-1">Instrumentos de Evaluación y Registro</h4>
+              <p class="text-sm text-navy-800/80 mt-2">Genogramas, ecomapas, fichas sociofamiliares, escalas de valoración de riesgo/factores protectores e informes sociales.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-navy-900/5 flex items-center justify-between text-xs font-semibold text-navy-900">
+              <span>54 Obras Completas en Google Drive</span>
+              <button type="button" onclick="choosePackageAndScroll('familiar')" class="text-gold-600 hover:underline font-bold">Elegir Carpeta Familiar →</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-10 rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-ivory-50 p-6 sm:p-8 border border-gold-500/40 shadow-editorial">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-xs font-semibold">
+                <span>54 Libros Especializados en Familia</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50">
+                Biblioteca Completa de Trabajo Social Familiar
+              </h3>
+              <p class="text-sm sm:text-base text-ivory-50/80 leading-relaxed">
+                Teorías, modelos de intervención, métodos de investigación, técnicas e instrumentos reunidos en una sola carpeta de Google Drive por <strong>$18,00 USD</strong>.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <button type="button" onclick="choosePackageAndScroll('familiar')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-sm shadow-gold-glow hover:brightness-105 transition whitespace-nowrap">
+                <span>Adquirir Carpeta Familiar · $18,00 USD</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <button id="submitBtn" type="submit" class="submit-btn">Reportar Pago ($18.00 USD)</button>
-      <div id="statusBox" class="status-msg"></div>
-    </form>
+      <!-- PANEL CARPETA 3: ~115 ARTÍCULOS CIENTÍFICOS PRÁCTICA PERICIAL -->
+      <div id="catalog-panel-articulos" class="tab-panel hidden">
+        <div class="mb-6">
+          <h3 class="font-serif text-2xl font-bold text-navy-900">
+            Artículos científicos sobre LA PRÁCTICA PERICIAL DEL TRABAJADOR SOCIAL FORENSE EN EL ÁMBITO JUDICIAL (~115 Artículos)
+          </h3>
+          <p class="text-navy-800/80 mt-1 max-w-3xl text-sm">
+            Compilación científica actualizada sobre actuación pericial en <strong>Familia, Adolescentes infractores, Violencia contra la Mujer y miembros del núcleo familiar, Penal y Civil</strong>.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="bg-white rounded-2xl p-6 border border-navy-900/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Ámbito Judicial 01</span>
+              <h4 class="font-serif text-lg font-bold text-navy-900 mt-1">Familia, Niñez y Adolescencia</h4>
+              <p class="text-sm text-navy-800/80 mt-2">Tenencia, régimen de visitas, patria potestad, adoptabilidad y valoración de entornos sociofamiliares en litigios de familia.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-navy-900/5 text-xs font-semibold text-navy-900">Artículos científicos indexados y aplicados</div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-navy-900/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Ámbito Judicial 02</span>
+              <h4 class="font-serif text-lg font-bold text-navy-900 mt-1">Adolescentes Infractores</h4>
+              <p class="text-sm text-navy-800/80 mt-2">Justicia penal juvenil, factores socioeducativos, medidas socioeducativas, riesgo social y enfoque restaurativo.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-navy-900/5 text-xs font-semibold text-navy-900">Artículos científicos indexados y aplicados</div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-navy-900/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Ámbito Judicial 03</span>
+              <h4 class="font-serif text-lg font-bold text-navy-900 mt-1">Violencia contra la Mujer y Núcleo Familiar</h4>
+              <p class="text-sm text-navy-800/80 mt-2">Peritaje social con perspectiva de género, valoración de daño social, ciclos de violencia y medidas de protección.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-navy-900/5 text-xs font-semibold text-navy-900">Artículos científicos indexados y aplicados</div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-navy-900/10 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Ámbito Judicial 04</span>
+              <h4 class="font-serif text-lg font-bold text-navy-900 mt-1">Ámbito Penal</h4>
+              <p class="text-sm text-navy-800/80 mt-2">Prueba pericial social en procesos penales, historia social forense, victimología, contexto socioeconómico y sustento oral en audiencia.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-navy-900/5 text-xs font-semibold text-navy-900">Artículos científicos indexados y aplicados</div>
+          </article>
+
+          <article class="bg-white rounded-2xl p-6 border border-navy-900/10 shadow-sm flex flex-col justify-between sm:col-span-2 lg:col-span-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Ámbito Judicial 05</span>
+              <h4 class="font-serif text-lg font-bold text-navy-900 mt-1">Ámbito Civil y Estándares de la Prueba Pericial</h4>
+              <p class="text-sm text-navy-800/80 mt-2">Daño moral y proyecto de vida, interdicción, vulnerabilidad socioeconómica, ética pericial y rigor metodológico del dictamen social.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-navy-900/5 flex items-center justify-between text-xs font-semibold text-navy-900">
+              <span>~115 Artículos Científicos en Google Drive</span>
+              <button type="button" onclick="choosePackageAndScroll('articulos')" class="text-gold-600 hover:underline font-bold">Elegir Carpeta de Artículos →</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-10 rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-ivory-50 p-6 sm:p-8 border border-gold-500/40 shadow-editorial">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-xs font-semibold">
+                <span>~115 Artículos Científicos Especializados</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50">
+                La Práctica Pericial del Trabajador Social Forense en el Ámbito Judicial
+              </h3>
+              <p class="text-sm sm:text-base text-ivory-50/80 leading-relaxed">
+                Fundamenta tus dictámenes e investigaciones en Familia, Adolescentes infractores, Violencia, Penal y Civil con acceso inmediato en Google Drive por <strong>$18,00 USD</strong>.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <button type="button" onclick="choosePackageAndScroll('articulos')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-sm shadow-gold-glow hover:brightness-105 transition whitespace-nowrap">
+                <span>Adquirir Carpeta de Artículos · $18,00 USD</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN: MÓDULO DE PAGO INTELIGENTE -->
+  <section id="pago" class="py-16 sm:py-24 bg-ivory-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Proceso de Compra Guiado</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+          Módulo de Pago Inteligente
+        </h2>
+        <p class="text-navy-800/80 mt-2.5 text-sm sm:text-base">
+          Elige la carpeta que deseas adquirir y tu país para ver el método correspondiente (<strong>$18,00 USD</strong> pago único por carpeta) y registrar tu acceso a Google Drive.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-navy-900/10 shadow-editorial overflow-hidden">
+        <div class="bg-navy-900 text-ivory-50 p-6 sm:p-8 border-b border-gold-500/30 space-y-5">
+          <!-- Selector de Carpeta -->
+          <div>
+            <label for="folder-selector" class="block text-xs font-bold uppercase tracking-[0.14em] text-gold-400 mb-2">
+              1. Selecciona la carpeta digital que deseas adquirir ($18,00 USD c/u)
+            </label>
+            <select id="folder-selector" class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-gold-500/50 text-ivory-50 text-sm sm:text-base font-semibold focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-400/25 transition">
+              <option value="forense">Carpeta 1: LIBROS DE TRABAJO SOCIAL FORENSE (25 Libros) — $18,00 USD</option>
+              <option value="familiar">Carpeta 2: LIBROS DE TRABAJO SOCIAL FAMILIAR: Teorías, Modelos, Métodos, Técnicas, Instrumentos (54 Libros) — $18,00 USD</option>
+              <option value="articulos">Carpeta 3: Artículos científicos · PRÁCTICA PERICIAL EN EL ÁMBITO JUDICIAL (~115 Artículos) — $18,00 USD</option>
+            </select>
+          </div>
+
+          <!-- Selector de País + Resumen de Valor -->
+          <div class="grid sm:grid-cols-12 gap-5 items-end">
+            <div class="sm:col-span-7">
+              <label for="country-selector" class="block text-xs font-bold uppercase tracking-[0.14em] text-gold-400 mb-2">
+                2. Selecciona tu país de pago
+              </label>
+              <select id="country-selector" class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-gold-500/40 text-ivory-50 text-sm sm:text-base font-medium focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-400/25 transition">
+                <option value="Ecuador" selected>Ecuador (Transferencia o Depósito Bancario Nacional)</option>
+                <option value="Argentina">Argentina (Giro Internacional — Western Union)</option>
+                <option value="Bolivia">Bolivia (Giro Internacional — Western Union)</option>
+                <option value="Chile">Chile (Giro Internacional — Western Union)</option>
+                <option value="Colombia">Colombia (Giro Internacional — Western Union)</option>
+                <option value="Costa Rica">Costa Rica (Giro Internacional — Western Union)</option>
+                <option value="España">España (Giro Internacional — Western Union)</option>
+                <option value="Estados Unidos">Estados Unidos (Giro Internacional — Western Union)</option>
+                <option value="México">México (Giro Internacional — Western Union)</option>
+                <option value="Panamá">Panamá (Giro Internacional — Western Union)</option>
+                <option value="Perú">Perú (Giro Internacional — Western Union)</option>
+                <option value="República Dominicana">República Dominicana (Giro Internacional — Western Union)</option>
+                <option value="Uruguay">Uruguay (Giro Internacional — Western Union)</option>
+                <option value="Otro país">Otro país (Giro Internacional — Western Union)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-5 bg-navy-950/70 border border-gold-500/25 rounded-xl p-4 flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-ivory-50/65">Valor Carpeta</span>
+                <span class="font-serif text-2xl font-bold text-gold-400">$18,00 USD</span>
+              </div>
+              <span id="payment-pkg-badge" class="text-xs px-2.5 py-1 rounded-md bg-navy-800 text-gold-400 font-semibold border border-gold-500/30 text-right">
+                25 Libros Forense
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- PAGO ECUADOR -->
+          <div id="ecuador-payment-section" class="space-y-6">
+            <div class="rounded-2xl bg-ivory-50 border border-gold-500/40 p-5 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-navy-900/10">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-gold-600">Transferencia o Depósito Nacional · Ecuador</span>
+                  <h3 class="font-serif text-xl font-bold text-navy-900 mt-0.5">Datos Bancarios para Ecuador</h3>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-navy-900 text-gold-400 self-start sm:self-auto">
+                  Monto: $18,00 USD
+                </span>
+              </div>
+
+              <div id="ec-bank-details-box" class="mt-4 grid sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-3.5 rounded-xl bg-white border border-navy-900/10">
+                  <span class="block text-[11px] uppercase tracking-wider text-navy-800/60 font-semibold">Banco / Entidad</span>
+                  <span id="ec-bank-name" class="font-semibold text-navy-900">Por confirmar directamente por WhatsApp</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-navy-900/10">
+                  <span class="block text-[11px] uppercase tracking-wider text-navy-800/60 font-semibold">Tipo y Número de Cuenta</span>
+                  <span id="ec-account-number" class="font-semibold text-navy-900">Solicita el número de cuenta vigente</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-navy-900/10">
+                  <span class="block text-[11px] uppercase tracking-wider text-navy-800/60 font-semibold">Titular</span>
+                  <span id="ec-account-holder" class="font-semibold text-navy-900">Letty Cecilia Córdova Paladines</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-navy-900/10">
+                  <span class="block text-[11px] uppercase tracking-wider text-navy-800/60 font-semibold">Cédula de Identidad</span>
+                  <span id="ec-account-id" class="font-semibold text-navy-900">1103633846</span>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-navy-900/10">
+                <p class="text-xs text-navy-800/80">
+                  ¿Aún no tienes el número de cuenta? Pídelo en un clic al WhatsApp oficial de la autora:
+                </p>
+                <a id="request-ec-account-btn" href="https://wa.me/593968326105" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-xs sm:text-sm transition shrink-0">
+                  <span>Pedir Cuenta por WhatsApp</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <form id="ecuador-form" class="space-y-4" novalidate>
+              <h4 class="font-serif text-lg font-bold text-navy-900">Reportar Transferencia o Depósito (Ecuador)</h4>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="ec-nombre" class="block text-xs font-semibold text-navy-900 mb-1.5">Nombre completo *</label>
+                  <input id="ec-nombre" name="nombre" type="text" required placeholder="Ej. María Fernanda López" class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+
+                <div>
+                  <label for="ec-gmail" class="block text-xs font-semibold text-navy-900 mb-1.5">Correo Gmail (para compartir el Drive) *</label>
+                  <input id="ec-gmail" name="gmail" type="email" required placeholder="tunombre@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+
+                <div>
+                  <label for="ec-whatsapp" class="block text-xs font-semibold text-navy-900 mb-1.5">WhatsApp del comprador *</label>
+                  <input id="ec-whatsapp" name="whatsapp" type="tel" required placeholder="Ej. 0991234567" class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+
+                <div>
+                  <label for="ec-ciudad" class="block text-xs font-semibold text-navy-900 mb-1.5">Ciudad *</label>
+                  <input id="ec-ciudad" name="ciudad" type="text" required placeholder="Ej. Loja, Quito, Guayaquil, Cuenca..." class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+
+                <div>
+                  <label for="ec-banco-origen" class="block text-xs font-semibold text-navy-900 mb-1.5">Banco de origen *</label>
+                  <input id="ec-banco-origen" name="bancoOrigen" type="text" required placeholder="Ej. Banco Pichincha, Banco de Loja, Produbanco..." class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+
+                <div>
+                  <label for="ec-comprobante" class="block text-xs font-semibold text-navy-900 mb-1.5">Número de comprobante *</label>
+                  <input id="ec-comprobante" name="comprobante" type="text" required placeholder="Ej. 84920174" class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-sm shadow-gold-glow hover:brightness-105 transition">
+                  <span>Registrar Pago y Generar Resumen por WhatsApp</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- PAGO INTERNACIONAL (WESTERN UNION) -->
+          <div id="intl-payment-section" class="hidden space-y-6">
+            <div class="rounded-2xl bg-navy-900 text-ivory-50 p-5 sm:p-6 border border-gold-500/40">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-gold-500/20">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-gold-400">Giro Internacional · Western Union</span>
+                  <h3 class="font-serif text-xl font-bold text-ivory-50 mt-0.5">
+                    Datos de la Destinataria (<span id="selected-intl-country-label">Internacional</span>)
+                  </h3>
+                </div>
+                <span class="text-xs text-ivory-50/75">Copia cada dato con un clic</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3.5 mt-4">
+                <div class="p-3.5 rounded-xl bg-navy-800/90 border border-gold-500/25 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="block text-[11px] uppercase tracking-wider text-ivory-50/60">Destinataria</span>
+                    <span id="wu-recipient" class="font-semibold text-sm text-ivory-50">Letty Cecilia Córdova Paladines</span>
+                  </div>
+                  <button type="button" data-copy-target="wu-recipient" data-copy-label="Destinataria" class="copy-btn px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500/35 border border-gold-500/40 text-gold-400 text-xs font-semibold transition shrink-0">
+                    Copiar
+                  </button>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-navy-800/90 border border-gold-500/25 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="block text-[11px] uppercase tracking-wider text-ivory-50/60">Cédula</span>
+                    <span id="wu-id" class="font-semibold text-sm text-ivory-50">1103633846</span>
+                  </div>
+                  <button type="button" data-copy-target="wu-id" data-copy-label="Cédula" class="copy-btn px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500/35 border border-gold-500/40 text-gold-400 text-xs font-semibold transition shrink-0">
+                    Copiar
+                  </button>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-navy-800/90 border border-gold-500/25 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="block text-[11px] uppercase tracking-wider text-ivory-50/60">Destino</span>
+                    <span id="wu-destination" class="font-semibold text-sm text-ivory-50">Macará, Loja, Ecuador</span>
+                  </div>
+                  <button type="button" data-copy-target="wu-destination" data-copy-label="Destino" class="copy-btn px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500/35 border border-gold-500/40 text-gold-400 text-xs font-semibold transition shrink-0">
+                    Copiar
+                  </button>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-navy-800/90 border border-gold-500/25 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="block text-[11px] uppercase tracking-wider text-ivory-50/60">Monto exacto a recibir</span>
+                    <span id="wu-amount" class="font-semibold text-sm text-gold-400">$18,00 USD</span>
+                  </div>
+                  <button type="button" data-copy-target="wu-amount" data-copy-label="Monto exacto a recibir" class="copy-btn px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500/35 border border-gold-500/40 text-gold-400 text-xs font-semibold transition shrink-0">
+                    Copiar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <form id="intl-form" class="space-y-4" novalidate>
+              <h4 class="font-serif text-lg font-bold text-navy-900">Reportar Giro Western Union y Código MTCN</h4>
+
+              <div class="p-4 rounded-xl bg-ivory-50 border border-navy-900/15">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="mtcn-input" class="block text-xs font-bold text-navy-900">
+                    Código MTCN (exactamente 10 dígitos numéricos) *
+                  </label>
+                  <span id="mtcn-counter" class="text-xs font-mono font-semibold text-navy-800/70">0 / 10 dígitos</span>
+                </div>
+                <input
+                  id="mtcn-input"
+                  name="mtcn"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="10"
+                  required
+                  placeholder="Ej. 1234567890"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/20 bg-white font-mono text-base tracking-widest text-navy-900 focus:outline-none focus:border-gold-500 transition"
+                />
+                <p id="mtcn-status" class="text-xs mt-2 font-medium text-navy-800/75">
+                  Ingresa los 10 números del código MTCN que figura en tu recibo de Western Union.
+                </p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="intl-remitente" class="block text-xs font-semibold text-navy-900 mb-1.5">Nombre completo del remitente (tal como en el recibo) *</label>
+                  <input id="intl-remitente" name="remitente" type="text" required placeholder="Nombre y apellidos exactos" class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+
+                <div>
+                  <label for="intl-pais" class="block text-xs font-semibold text-navy-900 mb-1.5">País de envío *</label>
+                  <input id="intl-pais" name="paisEnvio" type="text" required placeholder="Ej. Perú, Chile, España, EE. UU..." class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+
+                <div>
+                  <label for="intl-ciudad" class="block text-xs font-semibold text-navy-900 mb-1.5">Ciudad de envío *</label>
+                  <input id="intl-ciudad" name="ciudadEnvio" type="text" required placeholder="Ej. Lima, Santiago, Madrid..." class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+
+                <div>
+                  <label for="intl-monto" class="block text-xs font-semibold text-navy-900 mb-1.5">Monto enviado en USD (mínimo $18.00) *</label>
+                  <input id="intl-monto" name="montoEnviado" type="number" step="0.01" min="18" value="18.00" required class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+
+                <div>
+                  <label for="intl-gmail" class="block text-xs font-semibold text-navy-900 mb-1.5">Correo Gmail (para recibir el Drive) *</label>
+                  <input id="intl-gmail" name="gmail" type="email" required placeholder="tunombre@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-sm focus:bg-white focus:outline-none focus:border-gold-500" />
+                </div>
+
+                <div>
+                  <label for="intl-comprobante-file" class="block text-xs font-semibold text-navy-900 mb-1.5">Captura del comprobante (opcional)</label>
+                  <input id="intl-comprobante-file" name="comprobanteFile" type="file" accept="image/*,.pdf" class="w-full px-3 py-2 rounded-xl border border-navy-900/15 bg-ivory-50/60 text-xs text-navy-800 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-navy-900 file:text-gold-400 hover:file:bg-navy-800" />
+                  <p id="intl-file-note" class="text-[11px] text-navy-800/65 mt-1">
+                    Recuerda adjuntar la imagen en el chat de WhatsApp al abrirse.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-sm shadow-gold-glow hover:brightness-105 transition">
+                  <span>Confirmar MTCN y Abrir WhatsApp</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section id="faq" class="py-16 sm:py-24 bg-ivory-100/70 border-t border-navy-900/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Resuelve tus Dudas</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+          Preguntas Frecuentes
+        </h2>
+      </div>
+
+      <div class="space-y-3.5" id="faq-accordion">
+        <div class="accordion-item bg-white rounded-2xl border border-navy-900/10 overflow-hidden" data-open="true">
+          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-serif font-bold text-navy-900 text-base sm:text-lg">
+            <span>¿Cómo y cuándo se realiza la entrega de la carpeta elegida en Google Drive?</span>
+            <svg class="accordion-chevron w-5 h-5 text-gold-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-6 pb-5 text-sm sm:text-base text-navy-800/85 leading-relaxed">
+                Una vez verificado el pago (comprobante bancario en Ecuador o código MTCN en Western Union), se aprueba tu solicitud y el sistema habilita automáticamente el acceso a la carpeta de <strong>Google Drive</strong> que seleccionaste directamente en tu <strong>correo Gmail</strong>, enviándote además un correo de confirmación con el botón directo a tu carpeta.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item bg-white rounded-2xl border border-navy-900/10 overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-serif font-bold text-navy-900 text-base sm:text-lg">
+            <span>¿Cada una de las 3 carpetas cuesta $18,00 USD en pago único?</span>
+            <svg class="accordion-chevron w-5 h-5 text-gold-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-6 pb-5 text-sm sm:text-base text-navy-800/85 leading-relaxed">
+                Sí. Cada compilación se promociona y adquiere de forma independiente por un <strong>pago único de $18,00 USD</strong> (Carpeta 1: 25 Libros de Trabajo Social Forense; Carpeta 2: 54 Libros de Trabajo Social Familiar; Carpeta 3: ~115 Artículos Científicos de Práctica Pericial Judicial), sin mensualidades ni suscripciones.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item bg-white rounded-2xl border border-navy-900/10 overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-serif font-bold text-navy-900 text-base sm:text-lg">
+            <span>¿Por qué se valida el código MTCN de 10 dígitos en pagos por Western Union?</span>
+            <svg class="accordion-chevron w-5 h-5 text-gold-600 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-6 pb-5 text-sm sm:text-base text-navy-800/85 leading-relaxed">
+                El <strong>MTCN</strong> (Money Transfer Control Number) es el código numérico de seguimiento de tu giro en Western Union. Validar que tenga exactamente <strong>10 dígitos numéricos</strong> evita errores de digitación y agiliza la verificación inmediata de tu pago.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 text-ivory-50 py-10 border-t border-gold-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif font-bold text-base text-ivory-50">
+          T.S. Letty Cecilia Córdova Paladines
+        </p>
+        <p class="text-xs text-ivory-50/70 mt-0.5">
+          Trabajadora Social &amp; Perito Judicial · Macará, Loja, Ecuador
+        </p>
+      </div>
+      <div class="text-xs text-ivory-50/70">
+        WhatsApp oficial: <a href="https://wa.me/593968326105" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline font-medium">+593 96 832 6105</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL RESUMEN WHATSAPP -->
+  <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white text-navy-900 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-gold-500/40 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-navy-900/10">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.15em] text-gold-600">Resumen de Registro</span>
+          <h3 id="modal-title" class="font-serif text-2xl font-bold text-navy-900 mt-0.5">¡Datos Listos para Enviar!</h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Cerrar ventana" class="w-8 h-8 rounded-lg bg-navy-900/5 hover:bg-navy-900/10 flex items-center justify-center text-navy-900 font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-navy-800/80 mt-4">
+        Revisa el resumen de tu compra de <strong id="modal-pkg-label">Carpeta Digital ($18,00 USD)</strong> y presiona el botón para abrir el WhatsApp de la <strong>T.S. Letty Cecilia Córdova Paladines</strong> con el mensaje completo:
+      </p>
+
+      <div id="modal-summary-content" class="mt-4 p-4 rounded-xl bg-ivory-50 border border-navy-900/10 space-y-2 text-xs sm:text-sm"></div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-sm shadow-gold-glow hover:brightness-105 transition text-center">
+          <span>Enviar por WhatsApp (+593 96 832 6105)</span>
+        </a>
+        <button id="modal-edit-btn" type="button" class="px-4 py-3.5 rounded-xl border border-navy-900/15 text-navy-900 font-semibold text-sm hover:bg-navy-900/5 transition">
+          Volver a editar
+        </button>
+      </div>
+    </div>
   </div>
 
-  <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6YtvhNdUL1LTP5RZLTeK5_FdSCKidAlaRP7vEGvnbI-US77pdnbrrCZHnteT6gtgX/exec';
+  <!-- CONTENEDOR TOASTS -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    const PACKAGES_UI = [
-      {
+  <script>
+    const WHATSAPP_NUMBER = '593968326105';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6YtvhNdUL1LTP5RZLTeK5_FdSCKidAlaRP7vEGvnbI-US77pdnbrrCZHnteT6gtgX/exec';
+    const WU_TRACK_URL = 'https://www.westernunion.com/web/global-service/track-transfer?WULanguage=es&WUCountry=EC';
+
+    const FOLDERS_CONFIG = {
+      forense: {
         key: 'forense',
-        name: 'LIBROS DE TRABAJO SOCIAL FORENSE (25 Libros)',
-        desc: 'Compilación especializada de 25 libros sobre trabajo social forense.',
-        price: 18
+        numberLabel: 'Carpeta 01 · Edición Profesional',
+        shortBadge: '25 Libros Forense',
+        title: 'LIBROS DE TRABAJO SOCIAL FORENSE (25 Libros)',
+        displayTitle: 'Libros de Trabajo Social Forense (25 Libros)',
+        description: 'Metodología pericial, valoración de daño social, delitos sexuales, violencia, niñez e informes periciales sociales en el ámbito judicial.',
+        price: 18,
+        bullets: [
+          '<strong>12 obras fundamentales</strong> sobre peritaje social, daño social, delitos sexuales, violencia y niñez.',
+          '<strong>13 libros complementarios</strong> adicionales para ampliar tu marco teórico y probatorio.',
+          '<strong>Pago adaptado a tu país:</strong> Transferencia/Depósito en Ecuador o Western Union internacional.'
+        ]
       },
-      {
+      familiar: {
         key: 'familiar',
-        name: 'LIBROS DE TRABAJO SOCIAL FAMILIAR (54 Libros)',
-        desc: 'Teorías, modelos de intervención, métodos de investigación, técnicas e instrumentos.',
-        price: 18
+        numberLabel: 'Carpeta 02 · Edición Familiar',
+        shortBadge: '54 Libros Familiar',
+        title: 'LIBROS DE TRABAJO SOCIAL FAMILIAR: Teorías, Modelos de intervención, Métodos de investigación, Técnicas, Instrumentos (54 Libros)',
+        displayTitle: 'Libros de Trabajo Social Familiar (54 Libros)',
+        description: 'Teorías, modelos de intervención, métodos de investigación, técnicas e instrumentos especializados para el diagnóstico y abordaje familiar.',
+        price: 18,
+        bullets: [
+          '<strong>54 libros completos</strong> organizados por teorías, modelos de intervención y métodos de investigación.',
+          '<strong>Técnicas e instrumentos prácticos:</strong> genogramas, ecomapas, visita domiciliaria y diagnóstico.',
+          '<strong>Pago adaptado a tu país:</strong> Transferencia/Depósito en Ecuador o Western Union internacional.'
+        ]
       },
-      {
+      articulos: {
         key: 'articulos',
-        name: 'Artículos científicos · Práctica Pericial Judicial (~115 Artículos)',
-        desc: 'Familia, adolescentes infractores, violencia contra la mujer y núcleo familiar, penal y civil.',
-        price: 18
+        numberLabel: 'Carpeta 03 · Investigación Pericial',
+        shortBadge: '~115 Artículos Periciales',
+        title: 'Artículos científicos sobre LA PRÁCTICA PERICIAL DEL TRABAJADOR SOCIAL FORENSE EN EL ÁMBITO JUDICIAL (~115 Artículos)',
+        displayTitle: 'Artículos Científicos · Práctica Pericial Judicial (~115 Artículos)',
+        description: 'Familia, Adolescentes infractores, Violencia contra la Mujer y miembros del núcleo familiar, ámbito Penal y ámbito Civil.',
+        price: 18,
+        bullets: [
+          '<strong>~115 artículos científicos</strong> sobre la práctica pericial del trabajador social forense.',
+          '<strong>5 ámbitos judiciales:</strong> Familia, Adolescentes infractores, Violencia, Penal y Civil.',
+          '<strong>Pago adaptado a tu país:</strong> Transferencia/Depósito en Ecuador o Western Union internacional.'
+        ]
       }
+    };
+
+    const BOOKS_DATA = [
+      { id: 1, title: 'Trabajo Social en el Ámbito Judicial', category: 'Peritaje y Judicial' },
+      { id: 2, title: 'Trabajo Social Forense', category: 'Peritaje y Judicial' },
+      { id: 3, title: 'Trabajo Social en el Servicio de Justicia', category: 'Peritaje y Judicial' },
+      { id: 4, title: 'Peritajes Sociales Forenses', category: 'Peritaje y Judicial' },
+      { id: 5, title: 'Informes Periciales Sociales', category: 'Peritaje y Judicial' },
+      { id: 6, title: 'Trabajo Social Forense en el proceso penal de menores', category: 'Niñez y Menores' },
+      { id: 7, title: 'La Prueba Pericial Social', category: 'Peritaje y Judicial' },
+      { id: 8, title: 'Trabajo Social y las Pericias Judiciales', category: 'Peritaje y Judicial' },
+      { id: 9, title: 'Valoración Pericial de Daño Social en delitos sexuales', category: 'Violencia y Delitos Sexuales' },
+      { id: 10, title: 'Valoración Pericial de Daño Social en Violencia', category: 'Violencia y Delitos Sexuales' },
+      { id: 11, title: 'Valoración Pericial de Daño Social en Abuso sexual de Menores', category: 'Violencia y Delitos Sexuales' },
+      { id: 12, title: 'Trabajo Social Forense y su valoración en maltrato de menores', category: 'Niñez y Menores' }
     ];
 
-    function initPackageFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const raw = (params.get('carpeta') || params.get('pack') || '').toLowerCase();
-      let selected = 'forense';
-      if (raw.includes('familiar') || raw.includes('54')) selected = 'familiar';
-      else if (raw.includes('articulo') || raw.includes('artículo') || raw.includes('115') || raw.includes('pericial')) selected = 'articulos';
+    const state = {
+      selectedFolder: 'forense',
+      selectedCategory: 'Todos',
+      searchQuery: '',
+      selectedCountry: 'Ecuador'
+    };
 
-      document.getElementById('carpetaSelect').value = selected;
-      renderCards(selected);
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
 
-    function renderCards(activeKey) {
-      const container = document.getElementById('cardsContainer');
-      container.innerHTML = PACKAGES_UI.map(p => `
-        <div class="pkg-card ${p.key === activeKey ? 'active' : ''}" onclick="selectCard('${p.key}')">
-          <div>
-            <h3>${p.name}</h3>
-            <p>${p.desc}</p>
-          </div>
-          <div class="pkg-price">$${p.price.toFixed(2)} USD</div>
-        </div>
-      `).join('');
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const accentClass = type === 'error'
+        ? 'bg-red-950 text-red-100 border-red-400/50'
+        : 'bg-navy-900 text-ivory-50 border-gold-500/60';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${accentClass}`;
+      toast.innerHTML = `
+        <span class="text-gold-400 font-bold">${type === 'error' ? '!' : '✓'}</span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
     }
 
-    function selectCard(key) {
-      document.getElementById('carpetaSelect').value = key;
-      renderCards(key);
-    }
-
-    function syncCardSelection() {
-      renderCards(document.getElementById('carpetaSelect').value);
-    }
-
-    async function submitSale(e) {
-      e.preventDefault();
-      const btn = document.getElementById('submitBtn');
-      const box = document.getElementById('statusBox');
-      btn.disabled = true;
-      btn.textContent = 'Enviando reporte...';
-      box.className = 'status-msg';
-      box.style.display = 'none';
-
-      const payload = {
-        carpeta: document.getElementById('carpetaSelect').value,
-        cliente: document.getElementById('clienteInput').value.trim(),
-        gmail: document.getElementById('gmailInput').value.trim(),
-        pais: document.getElementById('paisInput').value.trim(),
-        metodo: document.getElementById('metodoInput').value,
-        referencia: document.getElementById('referenciaInput').value.trim(),
-        monto: 18
-      };
-
+    async function registerSaleInSheet(payload) {
+      if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('https://script.google.com/')) return;
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-
-        box.className = 'status-msg status-ok';
-        box.textContent = '¡Reporte enviado! Una vez verificado tu pago, recibirás el acceso a la carpeta en tu correo Gmail.';
-        e.target.reset();
-        document.getElementById('paisInput').value = 'Ecuador';
-        initPackageFromUrl();
       } catch (err) {
-        box.className = 'status-msg status-err';
-        box.textContent = 'No se pudo enviar el reporte. Intenta nuevamente.';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Reportar Pago ($18.00 USD)';
+        console.error('Error registrando venta:', err);
       }
     }
 
-    initPackageFromUrl();
+    // SINCRONIZACIÓN GLOBAL DE LAS 3 CARPETAS
+    function setActiveFolder(folderKey, switchCatalogTab = true) {
+      const pkg = FOLDERS_CONFIG[folderKey] || FOLDERS_CONFIG.forense;
+      state.selectedFolder = pkg.key;
+
+      // 1. Actualizar selector del módulo de pago y etiqueta
+      const folderSelector = document.getElementById('folder-selector');
+      if (folderSelector.value !== pkg.key) {
+        folderSelector.value = pkg.key;
+      }
+      document.getElementById('payment-pkg-badge').textContent = pkg.shortBadge;
+
+      // 2. Actualizar enlace de pedir cuenta bancaria en Ecuador por WhatsApp
+      const askAccountMsg = `Hola T.S. Letty, saludos desde Ecuador. Deseo adquirir la carpeta "${pkg.title}" ($18,00 USD) y solicito los datos de cuenta bancaria para realizar el pago.`;
+      document.getElementById('request-ec-account-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(askAccountMsg)}`;
+
+      // 3. Actualizar tarjeta del Hero
+      document.getElementById('hero-card-badge').textContent = pkg.numberLabel;
+      document.getElementById('hero-card-title').textContent = pkg.displayTitle;
+      document.getElementById('hero-card-bullets').innerHTML = pkg.bullets.map((b) => `
+        <li class="flex items-start gap-3">
+          <span class="mt-0.5 w-5 h-5 rounded-full bg-gold-100 border border-gold-500/40 text-gold-600 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+          <span>${b}</span>
+        </li>
+      `).join('');
+
+      document.querySelectorAll('.hero-pkg-pill').forEach((pill) => {
+        const active = pill.getAttribute('data-hero-pkg') === pkg.key;
+        pill.className = active
+          ? 'hero-pkg-pill flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition bg-navy-900 text-gold-400 shadow-sm'
+          : 'hero-pkg-pill flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition bg-navy-900/5 text-navy-800 hover:bg-navy-900/10';
+      });
+
+      // 4. Actualizar las 3 tarjetas de presentación (#carpetas)
+      renderFoldersShowcase();
+
+      // 5. Cambiar pestaña del catálogo si corresponde
+      if (switchCatalogTab) {
+        activateCatalogTab(pkg.key);
+      }
+    }
+
+    function renderFoldersShowcase() {
+      const container = document.getElementById('folders-showcase-grid');
+      container.innerHTML = Object.values(FOLDERS_CONFIG).map((pkg) => {
+        const isSelected = state.selectedFolder === pkg.key;
+        return `
+          <article class="rounded-2xl p-6 sm:p-7 transition flex flex-col justify-between ${
+            isSelected
+              ? 'bg-navy-900 text-ivory-50 border-2 border-gold-400 shadow-editorial'
+              : 'bg-white text-navy-900 border border-navy-900/10 hover:border-gold-500/60 shadow-sm'
+          }">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider ${isSelected ? 'text-gold-400' : 'text-gold-600'}">
+                  ${escapeHtml(pkg.numberLabel)}
+                </span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${
+                  isSelected ? 'bg-gold-400 text-navy-950' : 'bg-ivory-100 text-navy-900'
+                }">
+                  $18,00 USD
+                </span>
+              </div>
+
+              <h3 class="font-serif text-xl font-bold leading-snug ${isSelected ? 'text-ivory-50' : 'text-navy-900'}">
+                ${escapeHtml(pkg.title)}
+              </h3>
+
+              <p class="text-sm mt-3 leading-relaxed ${isSelected ? 'text-ivory-50/80' : 'text-navy-800/80'}">
+                ${escapeHtml(pkg.description)}
+              </p>
+            </div>
+
+            <div class="pt-6 mt-6 border-t ${isSelected ? 'border-gold-500/25' : 'border-navy-900/10'} flex flex-col sm:flex-row gap-2.5">
+              <button type="button" onclick="choosePackageAndScroll('${pkg.key}')" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition ${
+                isSelected
+                  ? 'bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 shadow-gold-glow'
+                  : 'bg-navy-900 text-gold-400 hover:bg-navy-800'
+              }">
+                ${isSelected ? '✓ Seleccionada · Ir a Pagar' : 'Elegir Carpeta ($18)'}
+              </button>
+              <button type="button" onclick="inspectPackageCatalog('${pkg.key}')" class="px-3.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm border transition ${
+                isSelected
+                  ? 'border-gold-500/40 text-ivory-50 hover:bg-navy-800'
+                  : 'border-navy-900/15 text-navy-800 hover:bg-ivory-50'
+              }">
+                Ver contenido
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function choosePackageAndScroll(folderKey) {
+      setActiveFolder(folderKey, true);
+      document.getElementById('pago').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function inspectPackageCatalog(folderKey) {
+      setActiveFolder(folderKey, true);
+      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function activateCatalogTab(folderKey) {
+      const panels = {
+        forense: document.getElementById('catalog-panel-forense'),
+        familiar: document.getElementById('catalog-panel-familiar'),
+        articulos: document.getElementById('catalog-panel-articulos')
+      };
+
+      document.querySelectorAll('.catalog-tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-cat-tab') === folderKey;
+        btn.className = active
+          ? 'catalog-tab-btn flex-1 min-w-[220px] px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition bg-navy-900 text-gold-400 shadow-sm text-left'
+          : 'catalog-tab-btn flex-1 min-w-[220px] px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition text-navy-800 hover:bg-navy-900/5 text-left';
+      });
+
+      Object.keys(panels).forEach((k) => {
+        panels[k].classList.toggle('hidden', k !== folderKey);
+      });
+    }
+
+    document.querySelectorAll('.hero-pkg-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        setActiveFolder(pill.getAttribute('data-hero-pkg'), true);
+      });
+    });
+
+    document.querySelectorAll('.catalog-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-cat-tab');
+        setActiveFolder(key, true);
+      });
+    });
+
+    document.getElementById('folder-selector').addEventListener('change', (e) => {
+      setActiveFolder(e.target.value, true);
+    });
+
+    // MENÚ MÓVIL
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // PESTAÑAS DE HOJA DE VIDA
+    const cvTabBtns = document.querySelectorAll('.cv-tab-btn');
+    const cvPanels = {
+      formacion: document.getElementById('cv-panel-formacion'),
+      experiencia: document.getElementById('cv-panel-experiencia'),
+      complementaria: document.getElementById('cv-panel-complementaria')
+    };
+
+    cvTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.getAttribute('data-cv-tab');
+        cvTabBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.className = active
+            ? 'cv-tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-navy-900 text-gold-400 shadow-sm'
+            : 'cv-tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-navy-800 hover:bg-navy-900/10';
+        });
+
+        Object.keys(cvPanels).forEach((key) => {
+          cvPanels[key].classList.toggle('hidden', key !== targetTab);
+        });
+      });
+    });
+
+    // CATÁLOGO INTERACTIVO DE LOS 12 LIBROS PRINCIPALES (CARPETA 1)
+    const booksGrid = document.getElementById('books-grid');
+    const emptyBooksState = document.getElementById('empty-books-state');
+    const resultsCounter = document.getElementById('results-counter');
+    const searchInput = document.getElementById('book-search');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    function getCategoryBadgeClasses(category) {
+      switch (category) {
+        case 'Peritaje y Judicial':
+          return 'bg-navy-900 text-gold-400';
+        case 'Violencia y Delitos Sexuales':
+          return 'bg-gold-100 text-navy-900 border border-gold-500/40';
+        case 'Niñez y Menores':
+          return 'bg-navy-800/10 text-navy-900 border border-navy-900/15';
+        default:
+          return 'bg-navy-900 text-gold-400';
+      }
+    }
+
+    function renderBooks() {
+      const normalizedQuery = state.searchQuery.trim().toLowerCase();
+
+      const filtered = BOOKS_DATA.filter((book) => {
+        const matchesCategory = state.selectedCategory === 'Todos' || book.category === state.selectedCategory;
+        const matchesSearch = !normalizedQuery ||
+          book.title.toLowerCase().includes(normalizedQuery) ||
+          book.category.toLowerCase().includes(normalizedQuery);
+        return matchesCategory && matchesSearch;
+      });
+
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+
+      if (filtered.length === 0) {
+        booksGrid.innerHTML = '';
+        emptyBooksState.classList.remove('hidden');
+        resultsCounter.textContent = '0 resultados encontrados';
+        return;
+      }
+
+      emptyBooksState.classList.add('hidden');
+      resultsCounter.textContent = `Mostrando ${filtered.length} de ${BOOKS_DATA.length} obras principales`;
+
+      booksGrid.innerHTML = filtered.map((book) => `
+        <article class="bg-white rounded-2xl p-5 border border-navy-900/10 hover:border-gold-500/60 shadow-sm hover:shadow-editorial transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-bold text-gold-600">OBRA #${String(book.id).padStart(2, '0')}</span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${getCategoryBadgeClasses(book.category)}">
+                ${escapeHtml(book.category)}
+              </span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-navy-900 leading-snug">
+              ${escapeHtml(book.title)}
+            </h3>
+          </div>
+          <div class="pt-4 mt-4 border-t border-navy-900/5 flex items-center justify-between text-xs text-navy-800/70">
+            <span>Incluido en Carpeta Forense ($18)</span>
+            <button type="button" onclick="choosePackageAndScroll('forense')" class="font-semibold text-navy-900 hover:text-gold-600 transition">Adquirir →</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedCategory = btn.getAttribute('data-category');
+        filterBtns.forEach((b) => {
+          const isSelected = b === btn;
+          b.className = isSelected
+            ? 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-navy-900 text-gold-400 shadow-sm'
+            : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-navy-800 border border-navy-900/10 hover:border-gold-500/50';
+        });
+        renderBooks();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderBooks();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      renderBooks();
+      searchInput.focus();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      state.selectedCategory = 'Todos';
+      state.searchQuery = '';
+      searchInput.value = '';
+      filterBtns.forEach((b, idx) => {
+        b.className = idx === 0
+          ? 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-navy-900 text-gold-400 shadow-sm'
+          : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-navy-800 border border-navy-900/10 hover:border-gold-500/50';
+      });
+      renderBooks();
+    });
+
+    // SELECTOR DE PAÍS (ECUADOR VS INTERNACIONAL)
+    const countrySelector = document.getElementById('country-selector');
+    const ecuadorSection = document.getElementById('ecuador-payment-section');
+    const intlSection = document.getElementById('intl-payment-section');
+    const selectedIntlCountryLabel = document.getElementById('selected-intl-country-label');
+    const intlPaisInput = document.getElementById('intl-pais');
+
+    function updatePaymentModeByCountry() {
+      const country = countrySelector.value;
+      state.selectedCountry = country;
+
+      if (country === 'Ecuador') {
+        ecuadorSection.classList.remove('hidden');
+        intlSection.classList.add('hidden');
+      } else {
+        ecuadorSection.classList.add('hidden');
+        intlSection.classList.remove('hidden');
+        selectedIntlCountryLabel.textContent = country;
+        if (country !== 'Otro país') {
+          intlPaisInput.value = country;
+        }
+      }
+    }
+
+    countrySelector.addEventListener('change', updatePaymentModeByCountry);
+
+    // BOTONES COPIAR WESTERN UNION
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const label = btn.getAttribute('data-copy-label') || 'Dato';
+        const textToCopy = document.getElementById(targetId)?.textContent?.trim() || '';
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(textToCopy);
+          } else {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+          }
+          showToast(`${label} copiado: ${textToCopy}`);
+        } catch (err) {
+          showToast(`No se pudo copiar automáticamente. Copia: ${textToCopy}`, 'error');
+        }
+      });
+    });
+
+    // VALIDADOR MTCN 10 DÍGITOS
+    const mtcnInput = document.getElementById('mtcn-input');
+    const mtcnCounter = document.getElementById('mtcn-counter');
+    const mtcnStatus = document.getElementById('mtcn-status');
+
+    function validateMtcnRealtime() {
+      const digitsOnly = mtcnInput.value.replace(/\D/g, '').slice(0, 10);
+      if (mtcnInput.value !== digitsOnly) {
+        mtcnInput.value = digitsOnly;
+      }
+
+      const len = digitsOnly.length;
+      mtcnCounter.textContent = `${len} / 10 dígitos`;
+
+      if (len === 0) {
+        mtcnInput.className = 'w-full px-3.5 py-2.5 rounded-xl border border-navy-900/20 bg-white font-mono text-base tracking-widest text-navy-900 focus:outline-none focus:border-gold-500 transition';
+        mtcnStatus.className = 'text-xs mt-2 font-medium text-navy-800/75';
+        mtcnStatus.textContent = 'Ingresa los 10 números del código MTCN que figura en tu recibo de Western Union.';
+        return false;
+      }
+
+      if (len < 10) {
+        mtcnInput.className = 'w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/40 font-mono text-base tracking-widest text-navy-900 focus:outline-none transition';
+        mtcnStatus.className = 'text-xs mt-2 font-semibold text-amber-800';
+        mtcnStatus.textContent = `Faltan ${10 - len} ${10 - len === 1 ? 'dígito' : 'dígitos'} para completar el código MTCN de 10 números.`;
+        return false;
+      }
+
+      mtcnInput.className = 'w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/40 font-mono text-base tracking-widest text-navy-900 focus:outline-none transition';
+      mtcnStatus.className = 'text-xs mt-2 font-semibold text-emerald-800';
+      mtcnStatus.textContent = '✓ Código MTCN válido: contiene exactamente 10 dígitos numéricos.';
+      return true;
+    }
+
+    mtcnInput.addEventListener('input', validateMtcnRealtime);
+
+    const intlFileInput = document.getElementById('intl-comprobante-file');
+    const intlFileNote = document.getElementById('intl-file-note');
+    let attachedFileName = '';
+
+    intlFileInput.addEventListener('change', () => {
+      if (intlFileInput.files && intlFileInput.files.length > 0) {
+        attachedFileName = intlFileInput.files[0].name;
+        intlFileNote.textContent = `Archivo seleccionado: ${attachedFileName} (adjúntalo también en el chat de WhatsApp).`;
+        intlFileNote.className = 'text-[11px] text-emerald-700 font-medium mt-1';
+      } else {
+        attachedFileName = '';
+        intlFileNote.textContent = 'Recuerda adjuntar la imagen en el chat de WhatsApp al abrirse.';
+        intlFileNote.className = 'text-[11px] text-navy-800/65 mt-1';
+      }
+    });
+
+    // MODAL RESUMEN WHATSAPP
+    const summaryModal = document.getElementById('summary-modal');
+    const modalSummaryContent = document.getElementById('modal-summary-content');
+    const modalWhatsappLink = document.getElementById('modal-whatsapp-link');
+    const modalPkgLabel = document.getElementById('modal-pkg-label');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalEditBtn = document.getElementById('modal-edit-btn');
+
+    function openSummaryModal(pkgTitle, summaryRows, whatsappMessage) {
+      modalPkgLabel.textContent = `${pkgTitle} ($18,00 USD)`;
+      modalSummaryContent.innerHTML = summaryRows.map((row) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-1.5 border-b border-navy-900/10 last:border-b-0">
+          <span class="font-semibold text-navy-800/75">${escapeHtml(row.label)}:</span>
+          <span class="font-semibold text-navy-900 sm:text-right break-words">${escapeHtml(row.value)}</span>
+        </div>
+      `).join('');
+
+      modalWhatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+      summaryModal.classList.remove('hidden');
+      summaryModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSummaryModal() {
+      summaryModal.classList.add('hidden');
+      summaryModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeSummaryModal);
+    modalEditBtn.addEventListener('click', closeSummaryModal);
+    summaryModal.addEventListener('click', (e) => {
+      if (e.target === summaryModal) closeSummaryModal();
+    });
+
+    // ENVÍO FORMULARIO ECUADOR
+    document.getElementById('ecuador-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const pkg = FOLDERS_CONFIG[state.selectedFolder] || FOLDERS_CONFIG.forense;
+      const nombre = document.getElementById('ec-nombre').value.trim();
+      const gmail = document.getElementById('ec-gmail').value.trim();
+      const whatsapp = document.getElementById('ec-whatsapp').value.trim();
+      const ciudad = document.getElementById('ec-ciudad').value.trim();
+      const bancoOrigen = document.getElementById('ec-banco-origen').value.trim();
+      const comprobante = document.getElementById('ec-comprobante').value.trim();
+
+      if (!nombre || !gmail || !whatsapp || !ciudad || !bancoOrigen || !comprobante) {
+        showToast('Por favor completa todos los campos obligatorios de Ecuador.', 'error');
+        return;
+      }
+
+      if (!gmail.includes('@') || !gmail.includes('.')) {
+        showToast('Ingresa un correo Gmail válido para compartir la carpeta de Drive.', 'error');
+        return;
+      }
+
+      registerSaleInSheet({
+        carpeta: pkg.key,
+        pais: 'Ecuador',
+        metodo: `Transferencia/Depósito (${bancoOrigen} · ${ciudad} · WA ${whatsapp})`,
+        cliente: nombre,
+        gmail: gmail,
+        referencia: comprobante,
+        monto: 18
+      });
+
+      const rows = [
+        { label: 'Carpeta elegida', value: pkg.displayTitle },
+        { label: 'País / Método', value: 'Ecuador — Transferencia / Depósito' },
+        { label: 'Comprador', value: nombre },
+        { label: 'Correo Gmail', value: gmail },
+        { label: 'WhatsApp', value: whatsapp },
+        { label: 'Ciudad', value: ciudad },
+        { label: 'Banco de origen', value: bancoOrigen },
+        { label: 'N° Comprobante', value: comprobante },
+        { label: 'Monto', value: '$18,00 USD' }
+      ];
+
+      const message = [
+        `Hola T.S. Letty Cecilia Córdova Paladines, reporto mi pago desde ECUADOR por la carpeta "${pkg.title}" ($18,00 USD):`,
+        `• Carpeta solicitada: ${pkg.displayTitle}`,
+        `• Nombre completo: ${nombre}`,
+        `• Correo Gmail (Drive): ${gmail}`,
+        `• WhatsApp comprador: ${whatsapp}`,
+        `• Ciudad: ${ciudad}`,
+        `• Banco de origen: ${bancoOrigen}`,
+        `• N° de comprobante: ${comprobante}`,
+        '• Monto: $18,00 USD'
+      ].join('\n');
+
+      openSummaryModal(pkg.displayTitle, rows, message);
+      showToast('Registro enviado al panel y resumen listo para WhatsApp.');
+    });
+
+    // ENVÍO FORMULARIO INTERNACIONAL (WESTERN UNION)
+    document.getElementById('intl-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const pkg = FOLDERS_CONFIG[state.selectedFolder] || FOLDERS_CONFIG.forense;
+      const isMtcnValid = validateMtcnRealtime();
+      const mtcn = mtcnInput.value.trim();
+      const remitente = document.getElementById('intl-remitente').value.trim();
+      const paisEnvio = document.getElementById('intl-pais').value.trim();
+      const ciudadEnvio = document.getElementById('intl-ciudad').value.trim();
+      const montoRaw = document.getElementById('intl-monto').value.trim();
+      const montoNum = parseFloat(montoRaw);
+      const gmail = document.getElementById('intl-gmail').value.trim();
+
+      if (!isMtcnValid || mtcn.length !== 10) {
+        showToast('El código MTCN debe tener exactamente 10 dígitos numéricos.', 'error');
+        mtcnInput.focus();
+        return;
+      }
+
+      if (!remitente || !paisEnvio || !ciudadEnvio || !gmail) {
+        showToast('Completa todos los datos obligatorios del giro Western Union.', 'error');
+        return;
+      }
+
+      if (isNaN(montoNum) || montoNum < 18) {
+        showToast('El monto enviado debe ser de al menos $18.00 USD.', 'error');
+        return;
+      }
+
+      if (!gmail.includes('@') || !gmail.includes('.')) {
+        showToast('Ingresa un correo Gmail válido para recibir el Drive.', 'error');
+        return;
+      }
+
+      const montoFormatted = `$${montoNum.toFixed(2)} USD`;
+
+      registerSaleInSheet({
+        carpeta: pkg.key,
+        pais: paisEnvio,
+        metodo: `Western Union (${ciudadEnvio})`,
+        cliente: remitente,
+        gmail: gmail,
+        referencia: mtcn,
+        monto: montoNum
+      });
+
+      const rows = [
+        { label: 'Carpeta elegida', value: pkg.displayTitle },
+        { label: 'Método Internacional', value: 'Western Union' },
+        { label: 'Código MTCN', value: mtcn },
+        { label: 'Remitente', value: remitente },
+        { label: 'País y Ciudad', value: `${paisEnvio} — ${ciudadEnvio}` },
+        { label: 'Monto enviado', value: montoFormatted },
+        { label: 'Correo Gmail', value: gmail },
+        ...(attachedFileName ? [{ label: 'Captura adjunta', value: attachedFileName }] : [])
+      ];
+
+      const message = [
+        `Hola T.S. Letty Cecilia Córdova Paladines, reporto mi giro INTERNACIONAL por Western Union para la carpeta "${pkg.title}" ($18,00 USD):`,
+        `• Carpeta solicitada: ${pkg.displayTitle}`,
+        `• Código MTCN (10 dígitos): ${mtcn}`,
+        `• Remitente (según recibo): ${remitente}`,
+        `• País de envío: ${paisEnvio}`,
+        `• Ciudad de envío: ${ciudadEnvio}`,
+        `• Monto enviado: ${montoFormatted}`,
+        `• Correo Gmail (Drive): ${gmail}`,
+        ...(attachedFileName ? [`• Comprobante seleccionado: ${attachedFileName} (lo adjunto a continuación)`] : []),
+        '• Destinataria: Letty Cecilia Córdova Paladines (C.I. 1103633846 — Macará, Loja, Ecuador)',
+        `• Verificar MTCN aquí: ${WU_TRACK_URL}`
+      ].join('\n');
+
+      openSummaryModal(pkg.displayTitle, rows, message);
+      showToast('Código MTCN validado, registrado en el panel y listo para WhatsApp.');
+    });
+
+    // ACORDEÓN PREGUNTAS FRECUENTES
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const currentlyOpen = item.getAttribute('data-open') === 'true';
+        item.setAttribute('data-open', String(!currentlyOpen));
+      });
+    });
+
+    // INICIALIZACIÓN Y SOPORTE DE ENLACES POR CARPETA (?carpeta=forense | familiar | articulos)
+    function initFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get('carpeta') || params.get('pack') || '').toLowerCase();
+      let initialFolder = 'forense';
+      if (raw.includes('familiar') || raw.includes('54')) {
+        initialFolder = 'familiar';
+      } else if (raw.includes('articulo') || raw.includes('artículo') || raw.includes('115') || raw.includes('pericial')) {
+        initialFolder = 'articulos';
+      }
+      setActiveFolder(initialFolder, true);
+    }
+
+    renderBooks();
+    updatePaymentModeByCountry();
+    initFromUrl();
   </script>
 </body>
 </html>
