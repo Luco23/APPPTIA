@@ -881,6 +881,7 @@
 
   <script>
     const WHATSAPP_NUMBER = '593968326105';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyscfooINfkodl41kcbaThg_oTAMDyHzJPhXKT3IuvwtK9nX7WSpLWOxrfO-etP2XLj/exec';
     const WU_TRACK_URL = 'https://www.westernunion.com/web/global-service/track-transfer?WULanguage=es&WUCountry=EC';
 
     const BOOKS_DATA = [
@@ -932,6 +933,20 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+    }
+
+    async function registerSaleInSheet(payload) {
+      if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('https://script.google.com/')) return;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error(err);
+      }
     }
 
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -1234,6 +1249,15 @@
         return;
       }
 
+      registerSaleInSheet({
+        pais: 'Ecuador',
+        metodo: `Transferencia/Depósito (${bancoOrigen} · ${ciudad} · WA ${whatsapp})`,
+        cliente: nombre,
+        gmail: gmail,
+        referencia: comprobante,
+        monto: 18
+      });
+
       const rows = [
         { label: 'País / Método', value: 'Ecuador — Transferencia / Depósito' },
         { label: 'Producto', value: '25 Libros Digitales en Google Drive ($18,00 USD)' },
@@ -1257,7 +1281,7 @@
       ].join('\n');
 
       openSummaryModal(rows, message);
-      showToast('Resumen generado para enviar por WhatsApp.');
+      showToast('Registro enviado y resumen listo para WhatsApp.');
     });
 
     document.getElementById('intl-form').addEventListener('submit', (e) => {
@@ -1295,6 +1319,15 @@
 
       const montoFormatted = `$${montoNum.toFixed(2)} USD`;
 
+      registerSaleInSheet({
+        pais: paisEnvio,
+        metodo: `Western Union (${ciudadEnvio})`,
+        cliente: remitente,
+        gmail: gmail,
+        referencia: mtcn,
+        monto: montoNum
+      });
+
       const rows = [
         { label: 'Método Internacional', value: 'Western Union' },
         { label: 'Código MTCN', value: mtcn },
@@ -1319,7 +1352,7 @@
       ].join('\n');
 
       openSummaryModal(rows, message);
-      showToast('Código MTCN validado y resumen listo para WhatsApp.');
+      showToast('Código MTCN validado, registrado y listo para WhatsApp.');
     });
 
     document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
