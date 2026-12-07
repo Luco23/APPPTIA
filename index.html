@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>25 Libros Digitales de Trabajo Social Pericial y Forense | T.S. Letty Cecilia Córdova Paladines</title>
-  <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/rz6Yn7kq/Gemini-Generated-Image-vtqt8ivtqt8ivtqt.jpg" />
-  <link rel="apple-touch-icon" href="https://i.postimg.cc/rz6Yn7kq/Gemini-Generated-Image-vtqt8ivtqt8ivtqt.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081B33'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23D4AF37' stroke-width='2.5'/%3E%3Cpath d='M32 14v36M22 20h20M16 26l6-6 6 6M36 26l6-6 6 6M14 26c0 5 3.5 8 8 8s8-3 8-8H14zm20 0c0 5 3.5 8 8 8s8-3 8-8H34zM22 50h20' fill='none' stroke='%23F5C451' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
@@ -256,14 +255,23 @@
       <div class="grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-4 bg-navy-900 text-ivory-50 rounded-2xl p-6 sm:p-7 border border-gold-500/30 shadow-editorial">
           <div class="mb-5">
-            <div id="portrait-container" class="relative aspect-[4/5] w-full rounded-xl overflow-hidden border-2 border-gold-500/60 bg-navy-800 shadow-lg group">
+            <div id="portrait-container" class="relative aspect-[4/5] w-full rounded-xl overflow-hidden border-2 border-gold-500/60 bg-gradient-to-b from-navy-800 to-navy-950 shadow-lg group flex items-center justify-center">
+              <div id="portrait-fallback" class="text-center px-6 py-8">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-navy-900/90 border border-gold-500/50 flex items-center justify-center font-serif text-3xl font-bold text-gold-400 shadow-md">
+                  LC
+                </div>
+                <p class="font-serif text-base font-bold text-ivory-50 mt-4">T.S. Letty Cecilia Córdova Paladines</p>
+                <p class="text-xs text-gold-400/90 mt-1">Trabajadora Social &amp; Perito Judicial</p>
+              </div>
               <img
                 id="author-photo"
                 src="https://i.postimg.cc/jS4kc8kT/Whats-App-Image-2026-12-05-at-7-03-29-PM.jpg"
-                alt="Retrato profesional de T.S. Letty Cecilia Córdova Paladines"
-                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                alt=""
+                onload="this.classList.remove('hidden'); document.getElementById('portrait-fallback').classList.add('hidden');"
+                onerror="this.classList.add('hidden'); document.getElementById('portrait-fallback').classList.remove('hidden');"
+                class="hidden absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
               />
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/45 to-transparent p-3.5">
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/45 to-transparent p-3.5 pointer-events-none">
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-gold-400 tracking-wide">
                   <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
                   Perito Judicial · Macará, Loja
