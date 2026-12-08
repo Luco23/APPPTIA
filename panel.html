@@ -59,7 +59,6 @@
       animation: spinSlow 0.9s linear infinite;
     }
 
-    /* Scrollbar sutil en PC */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -86,9 +85,9 @@
       </div>
       <div class="text-center mb-6">
         <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">Administración Privada</span>
-        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50 mt-1">Panel de Ventas</h1>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50 mt-1">Panel General</h1>
         <p class="text-xs sm:text-sm text-ivory-50/70 mt-1.5">
-          Ingresa tu clave configurada en Google Sheets para gestionar las 3 carpetas digitales.
+          Gestiona ventas, cuentas bancarias y testimonios de colegas desde tu celular o PC.
         </p>
       </div>
 
@@ -102,12 +101,11 @@
               required
               autocomplete="current-password"
               placeholder="Escribe tu contraseña..."
-              class="w-full pl-4 pr-11 py-3 rounded-xl bg-navy-950 border border-gold-500/30 text-ivory-50 text-sm focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20 transition"
+              class="w-full pl-4 pr-14 py-3 rounded-xl bg-navy-950 border border-gold-500/30 text-ivory-50 text-sm focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20 transition"
             />
             <button
               type="button"
               onclick="togglePasswordVisibility()"
-              aria-label="Mostrar u ocultar contraseña"
               class="absolute right-3 top-1/2 -translate-y-1/2 text-ivory-50/60 hover:text-gold-400 p-1 text-xs font-semibold"
               id="togglePassBtn"
             >
@@ -124,7 +122,7 @@
           Entrar al Panel
         </button>
 
-        <p id="lockError" class="text-xs text-red-300 text-center min-h-[18px] font-medium"></p>
+        <p id="lockError" class="text-xs text-red-300 text-center min-h-[18px] font-medium leading-relaxed"></p>
       </form>
     </div>
   </div>
@@ -141,7 +139,7 @@
           </div>
           <div class="truncate">
             <h1 class="font-serif text-base sm:text-xl font-bold text-gold-400 truncate">
-              Panel de Ventas · 3 Carpetas
+              Panel · Biblioteca Digital
             </h1>
             <p id="syncStatusText" class="text-[11px] sm:text-xs text-ivory-50/65 truncate">
               T.S. Letty Cecilia Córdova Paladines
@@ -149,7 +147,6 @@
           </div>
         </div>
 
-        <!-- Acciones principales -->
         <div class="flex items-center gap-2 flex-wrap">
           <button
             type="button"
@@ -162,8 +159,7 @@
 
           <button
             type="button"
-            id="refreshBtn"
-            onclick="loadSales(false)"
+            onclick="loadOverview(false)"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-ivory-50 font-semibold text-xs sm:text-sm transition"
           >
             <svg id="refreshIcon" class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -174,156 +170,282 @@
 
           <button
             type="button"
-            onclick="exportToCSV()"
-            title="Descargar Excel / CSV"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-ivory-50/15 text-ivory-50/90 font-semibold text-xs sm:text-sm transition"
+            onclick="openPasswordModal()"
+            title="Cambiar contraseña del panel"
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-ivory-50/15 text-ivory-50/90 font-semibold text-xs sm:text-sm transition"
           >
-            <span>CSV</span>
+            <span>Clave</span>
           </button>
 
           <button
             type="button"
             onclick="lockPanel()"
-            title="Cerrar sesión y bloquear panel"
             class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-400/30 text-red-200 font-semibold text-xs sm:text-sm transition"
           >
             <span>Salir</span>
           </button>
         </div>
       </div>
+
+      <!-- NAVEGACIÓN DE LOS 3 MÓDULOS DEL PANEL -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3">
+        <div class="flex items-center gap-2 overflow-x-auto">
+          <button
+            type="button"
+            id="navTab-sales"
+            onclick="switchMainTab('sales')"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-gold-400 text-navy-950 shadow"
+          >
+            <span>Peticiones y Ventas</span>
+            <span id="navBadgePending" class="px-2 py-0.5 rounded-full text-[11px] bg-navy-950 text-gold-400">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="navTab-banks"
+            onclick="switchMainTab('banks')"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-navy-900 text-ivory-50/85 border border-ivory-50/15 hover:border-gold-400/60"
+          >
+            <span>Cuentas Bancarias</span>
+            <span id="navBadgeBanks" class="px-2 py-0.5 rounded-full text-[11px] bg-navy-800 text-gold-400">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="navTab-testimonials"
+            onclick="switchMainTab('testimonials')"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-navy-900 text-ivory-50/85 border border-ivory-50/15 hover:border-gold-400/60"
+          >
+            <span>Testimonios Colegas</span>
+            <span id="navBadgeTestimonials" class="px-2 py-0.5 rounded-full text-[11px] bg-navy-800 text-gold-400">0</span>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5">
 
-      <!-- TARJETAS KPI RESUMEN RÁPIDO -->
-      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <button
-          type="button"
-          onclick="openTotalModal()"
-          class="text-left bg-gradient-to-br from-navy-800 to-navy-900 border border-gold-500/45 rounded-2xl p-4 shadow-lg hover:border-gold-400 transition group"
-        >
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Total Aprobado</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 font-bold group-hover:bg-gold-400 group-hover:text-navy-950 transition">Ver detalle</span>
+      <!-- ========================================================= -->
+      <!-- MÓDULO 1: PETICIONES Y VENTAS                             -->
+      <!-- ========================================================= -->
+      <div id="section-sales" class="space-y-5">
+
+        <!-- KPIs Resumen -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <button
+            type="button"
+            onclick="openTotalModal()"
+            class="text-left bg-gradient-to-br from-navy-800 to-navy-900 border border-gold-500/45 rounded-2xl p-4 shadow-lg hover:border-gold-400 transition group"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Total Aprobado</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 font-bold group-hover:bg-gold-400 group-hover:text-navy-950 transition">Balance</span>
+            </div>
+            <p id="kpiTotalApprovedMoney" class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50 mt-1">$0.00</p>
+            <p id="kpiTotalApprovedCount" class="text-[11px] sm:text-xs text-emerald-300 mt-0.5 font-medium">0 ventas aprobadas</p>
+          </button>
+
+          <button
+            type="button"
+            onclick="setStatusFilter('Pendiente')"
+            class="text-left bg-navy-850/90 border border-amber-400/30 rounded-2xl p-4 shadow-lg hover:border-amber-400 transition"
+          >
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Por Verificar</span>
+            <p id="kpiPendingCount" class="font-serif text-2xl sm:text-3xl font-bold text-amber-300 mt-1">0</p>
+            <p id="kpiPendingMoney" class="text-[11px] sm:text-xs text-ivory-50/70 mt-0.5">$0.00 USD pendientes</p>
+          </button>
+
+          <div class="bg-navy-850/90 border border-ivory-50/10 rounded-2xl p-4 shadow-lg">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ivory-50/65">Suma Vista Actual</span>
+            <p id="kpiFilteredMoney" class="font-serif text-2xl sm:text-3xl font-bold text-gold-400 mt-1">$0.00</p>
+            <p id="kpiFilteredCount" class="text-[11px] sm:text-xs text-ivory-50/70 mt-0.5">0 registros mostrados</p>
           </div>
-          <p id="kpiTotalApprovedMoney" class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50 mt-1">$0.00</p>
-          <p id="kpiTotalApprovedCount" class="text-[11px] sm:text-xs text-emerald-300 mt-0.5 font-medium">0 ventas aprobadas</p>
-        </button>
 
-        <button
-          type="button"
-          onclick="setStatusFilter('Pendiente')"
-          class="text-left bg-navy-850/90 border border-amber-400/30 rounded-2xl p-4 shadow-lg hover:border-amber-400 transition"
-        >
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Por Verificar</span>
-          <p id="kpiPendingCount" class="font-serif text-2xl sm:text-3xl font-bold text-amber-300 mt-1">0</p>
-          <p id="kpiPendingMoney" class="text-[11px] sm:text-xs text-ivory-50/70 mt-0.5">$0.00 USD pendientes</p>
-        </button>
+          <div class="bg-navy-850/90 border border-ivory-50/10 rounded-2xl p-4 shadow-lg">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ivory-50/65">Más Vendida</span>
+            <p id="kpiTopFolder" class="font-serif text-base sm:text-lg font-bold text-ivory-50 mt-1.5 leading-snug truncate">—</p>
+            <p id="kpiTopFolderSub" class="text-[11px] sm:text-xs text-gold-400/90 mt-1">Sin aprobaciones aún</p>
+          </div>
+        </section>
 
-        <div class="bg-navy-850/90 border border-ivory-50/10 rounded-2xl p-4 shadow-lg">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-ivory-50/65">Suma Vista Actual</span>
-          <p id="kpiFilteredMoney" class="font-serif text-2xl sm:text-3xl font-bold text-gold-400 mt-1">$0.00</p>
-          <p id="kpiFilteredCount" class="text-[11px] sm:text-xs text-ivory-50/70 mt-0.5">0 registros mostrados</p>
-        </div>
+        <!-- Buscador y Filtros -->
+        <section class="bg-navy-850/95 border border-gold-500/25 rounded-2xl p-4 space-y-3.5 shadow-lg">
+          <div class="grid sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-6 relative">
+              <input
+                id="searchInput"
+                type="text"
+                oninput="handleSearchInput()"
+                placeholder="Buscar cliente, Gmail, MTCN, comprobante o país..."
+                class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/15 text-sm text-ivory-50 placeholder:text-ivory-50/40 focus:outline-none focus:border-gold-400 transition"
+              />
+              <svg class="w-4 h-4 text-gold-400/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <button
+                id="clearSearchBtn"
+                type="button"
+                onclick="clearSearch()"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-ivory-50/60 hover:text-ivory-50 px-1.5 py-0.5"
+              >
+                ✕
+              </button>
+            </div>
 
-        <div class="bg-navy-850/90 border border-ivory-50/10 rounded-2xl p-4 shadow-lg">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-ivory-50/65">Carpeta Más Vendida</span>
-          <p id="kpiTopFolder" class="font-serif text-base sm:text-lg font-bold text-ivory-50 mt-1.5 leading-snug line-clamp-1">—</p>
-          <p id="kpiTopFolderSub" class="text-[11px] sm:text-xs text-gold-400/90 mt-1">Sin aprobaciones aún</p>
-        </div>
-      </section>
+            <div class="sm:col-span-4">
+              <select
+                id="folderFilter"
+                onchange="applyFiltersAndRender()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/15 text-sm text-ivory-50 font-medium focus:outline-none focus:border-gold-400 transition"
+              >
+                <option value="all">Todas las carpetas y promos</option>
+                <option value="forense">Carpeta 1 · Trabajo Social Forense ($18)</option>
+                <option value="familiar">Carpeta 2 · Trabajo Social Familiar ($18)</option>
+                <option value="articulos">Carpeta 3 · Artículos Práctica Pericial ($18)</option>
+                <option value="combo">Promoción 3 Carpetas Completas ($45)</option>
+              </select>
+            </div>
 
-      <!-- BUSCADOR Y FILTROS -->
-      <section class="bg-navy-850/95 border border-gold-500/25 rounded-2xl p-4 space-y-3.5 shadow-lg">
-        <div class="grid sm:grid-cols-12 gap-3">
-          <!-- Buscador -->
-          <div class="sm:col-span-7 relative">
-            <input
-              id="searchInput"
-              type="text"
-              oninput="handleSearchInput()"
-              placeholder="Buscar cliente, Gmail, MTCN, comprobante o país..."
-              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/15 text-sm text-ivory-50 placeholder:text-ivory-50/40 focus:outline-none focus:border-gold-400 transition"
-            />
-            <svg class="w-4 h-4 text-gold-400/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-            </svg>
-            <button
-              id="clearSearchBtn"
-              type="button"
-              onclick="clearSearch()"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-ivory-50/60 hover:text-ivory-50 px-1.5 py-0.5"
-            >
-              ✕
+            <div class="sm:col-span-2">
+              <button
+                type="button"
+                onclick="exportToCSV()"
+                class="w-full h-full py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 border border-gold-500/35 text-gold-400 font-bold text-xs sm:text-sm transition"
+              >
+                Exportar CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <button type="button" data-status="all" onclick="setStatusFilter('all')" class="status-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-gold-400 text-navy-950">
+              Todas (<span id="count-all">0</span>)
+            </button>
+            <button type="button" data-status="Pendiente" onclick="setStatusFilter('Pendiente')" class="status-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-navy-950 text-amber-300 border border-amber-400/30 hover:border-amber-400">
+              Pendientes (<span id="count-Pendiente">0</span>)
+            </button>
+            <button type="button" data-status="Aprobada" onclick="setStatusFilter('Aprobada')" class="status-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-navy-950 text-emerald-300 border border-emerald-400/30 hover:border-emerald-400">
+              Aprobadas (<span id="count-Aprobada">0</span>)
+            </button>
+            <button type="button" data-status="Desaprobada" onclick="setStatusFilter('Desaprobada')" class="status-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-navy-950 text-red-300 border border-red-400/30 hover:border-red-400">
+              Desaprobadas (<span id="count-Desaprobada">0</span>)
             </button>
           </div>
+        </section>
 
-          <!-- Filtro por Carpeta -->
-          <div class="sm:col-span-5">
-            <select
-              id="folderFilter"
-              onchange="applyFiltersAndRender()"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/15 text-sm text-ivory-50 font-medium focus:outline-none focus:border-gold-400 transition"
+        <!-- Mensaje Estado Vacío / Carga -->
+        <div id="stateMessageBox" class="hidden bg-navy-850/90 border border-gold-500/25 rounded-2xl p-10 text-center">
+          <p id="stateMessageTitle" class="font-serif text-xl font-bold text-ivory-50">Cargando peticiones...</p>
+          <p id="stateMessageSub" class="text-xs sm:text-sm text-ivory-50/65 mt-1">Conectando con Google Sheets</p>
+        </div>
+
+        <!-- TARJETAS PARA MÓVIL Y TABLET (< lg) -->
+        <section id="mobileCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:hidden"></section>
+
+        <!-- TABLA EJECUTIVA PARA PC (>= lg) -->
+        <section id="desktopTableWrapper" class="hidden lg:block bg-navy-850/95 border border-gold-500/30 rounded-2xl overflow-hidden shadow-2xl">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs xl:text-sm">
+              <thead>
+                <tr class="bg-navy-950 text-gold-400 uppercase text-[11px] tracking-wider border-b border-gold-500/25">
+                  <th class="py-3.5 px-4 font-bold">Fecha</th>
+                  <th class="py-3.5 px-4 font-bold">Cliente</th>
+                  <th class="py-3.5 px-4 font-bold">Correo Gmail (Drive)</th>
+                  <th class="py-3.5 px-4 font-bold">Selección</th>
+                  <th class="py-3.5 px-4 font-bold">País / Método</th>
+                  <th class="py-3.5 px-4 font-bold">Comprobante / MTCN</th>
+                  <th class="py-3.5 px-3 font-bold text-right">Monto</th>
+                  <th class="py-3.5 px-3 font-bold text-center">Estado</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="desktopTableBody" class="divide-y divide-ivory-50/10"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- MÓDULO 2: CUENTAS BANCARIAS (AUTO-ACTUALIZABLE EN WEB)    -->
+      <!-- ========================================================= -->
+      <div id="section-banks" class="hidden space-y-5">
+        <div class="bg-navy-850/95 border border-gold-500/35 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-400">Sincronización Automática con Ecuador</span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-ivory-50 mt-0.5">Cuentas Bancarias en la Página Web</h2>
+            <p class="text-xs sm:text-sm text-ivory-50/75 mt-1 max-w-2xl">
+              Agrega aquí tu cuenta de <strong>Banco de Loja</strong> y cualquier otro banco futuro. Las cuentas activas aparecen solas en <code>index.html</code> con botón de copiado rápido.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openBankModal()"
+            class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-gold-glow hover:brightness-105 transition"
+          >
+            <span>+ Agregar Cuenta Bancaria</span>
+          </button>
+        </div>
+
+        <div id="banksEmptyBox" class="hidden bg-navy-850/90 border border-dashed border-gold-500/35 rounded-2xl p-10 text-center">
+          <p class="font-serif text-xl font-bold text-ivory-50">Aún no has agregado cuentas bancarias</p>
+          <p class="text-xs sm:text-sm text-ivory-50/70 mt-1.5 max-w-md mx-auto">
+            Mientras esté vacío, la web mostrará el botón para pedir la cuenta por WhatsApp. Agrega tu cuenta de Banco de Loja para mostrarla automáticamente.
+          </p>
+          <button
+            type="button"
+            onclick="openBankModal()"
+            class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm"
+          >
+            + Registrar Banco de Loja ahora
+          </button>
+        </div>
+
+        <div id="banksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- MÓDULO 3: TESTIMONIOS DE COLEGAS (MODERACIÓN)             -->
+      <!-- ========================================================= -->
+      <div id="section-testimonials" class="hidden space-y-5">
+        <div class="bg-navy-850/95 border border-gold-500/35 rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-lg">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-400">Moderación Post-Compra</span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-ivory-50 mt-0.5">Testimonios de Colegas</h2>
+            <p class="text-xs sm:text-sm text-ivory-50/75 mt-1 max-w-2xl">
+              En tu página principal se muestran los <strong>3 testimonios visibles más recientes</strong> y los demás se abren en una ventana aparte. Desde aquí puedes ocultarlos o eliminarlos.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <button
+              type="button"
+              onclick="copyReviewFormLink()"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-gold-500/40 text-gold-400 font-bold text-xs sm:text-sm transition"
             >
-              <option value="all">Todas las carpetas (3)</option>
-              <option value="forense">Carpeta 1 · Forense (25 Libros)</option>
-              <option value="familiar">Carpeta 2 · Familiar (54 Libros)</option>
-              <option value="articulos">Carpeta 3 · Artículos Periciales (~115)</option>
-            </select>
+              <span>Copiar Link de Opinión</span>
+            </button>
+            <button
+              type="button"
+              onclick="openManualTestimonialModal()"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-gold-glow transition"
+            >
+              <span>+ Agregar Testimonio</span>
+            </button>
           </div>
         </div>
 
-        <!-- Botones de Estado -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="statusFilterGroup">
-          <button type="button" data-status="all" onclick="setStatusFilter('all')" class="status-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-gold-400 text-navy-950">
-            Todas (<span id="count-all">0</span>)
-          </button>
-          <button type="button" data-status="Pendiente" onclick="setStatusFilter('Pendiente')" class="status-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-navy-950 text-amber-300 border border-amber-400/30 hover:border-amber-400">
-            Pendientes (<span id="count-Pendiente">0</span>)
-          </button>
-          <button type="button" data-status="Aprobada" onclick="setStatusFilter('Aprobada')" class="status-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-navy-950 text-emerald-300 border border-emerald-400/30 hover:border-emerald-400">
-            Aprobadas (<span id="count-Aprobada">0</span>)
-          </button>
-          <button type="button" data-status="Desaprobada" onclick="setStatusFilter('Desaprobada')" class="status-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-navy-950 text-red-300 border border-red-400/30 hover:border-red-400">
-            Desaprobadas (<span id="count-Desaprobada">0</span>)
-          </button>
+        <div id="testimonialsEmptyBox" class="hidden bg-navy-850/90 border border-dashed border-gold-500/35 rounded-2xl p-10 text-center">
+          <p class="font-serif text-xl font-bold text-ivory-50">Aún no hay testimonios registrados</p>
+          <p class="text-xs sm:text-sm text-ivory-50/70 mt-1.5 max-w-lg mx-auto">
+            Cada comprador aprobado recibe automáticamente en su correo el botón para dejar su comentario, o puedes copiar el enlace arriba para enviarlo por WhatsApp.
+          </p>
         </div>
-      </section>
 
-      <!-- ESTADO DE CARGA / VACÍO -->
-      <div id="stateMessageBox" class="hidden bg-navy-850/90 border border-gold-500/25 rounded-2xl p-10 text-center">
-        <p id="stateMessageTitle" class="font-serif text-xl font-bold text-ivory-50">Cargando peticiones...</p>
-        <p id="stateMessageSub" class="text-xs sm:text-sm text-ivory-50/65 mt-1">Conectando con Google Sheets</p>
+        <div id="testimonialsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
-
-      <!-- VISTA MÓVIL Y TABLET: TARJETAS ADAPTADAS (se muestra en pantallas < lg) -->
-      <section id="mobileCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:hidden"></section>
-
-      <!-- VISTA COMPUTADORA (PC): TABLA EJECUTIVA (se muestra en pantallas >= lg) -->
-      <section id="desktopTableWrapper" class="hidden lg:block bg-navy-850/95 border border-gold-500/30 rounded-2xl overflow-hidden shadow-2xl">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs xl:text-sm">
-            <thead>
-              <tr class="bg-navy-950 text-gold-400 uppercase text-[11px] tracking-wider border-b border-gold-500/25">
-                <th class="py-3.5 px-4 font-bold">Fecha</th>
-                <th class="py-3.5 px-4 font-bold">Cliente</th>
-                <th class="py-3.5 px-4 font-bold">Correo Gmail (Drive)</th>
-                <th class="py-3.5 px-4 font-bold">Carpeta</th>
-                <th class="py-3.5 px-4 font-bold">País / Método</th>
-                <th class="py-3.5 px-4 font-bold">Comprobante / MTCN</th>
-                <th class="py-3.5 px-3 font-bold text-right">Monto</th>
-                <th class="py-3.5 px-3 font-bold text-center">Estado</th>
-                <th class="py-3.5 px-4 font-bold text-right">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="desktopTableBody" class="divide-y divide-ivory-50/10"></tbody>
-          </table>
-        </div>
-      </section>
 
     </main>
 
-    <!-- BARRA FLOTANTE INFERIOR EN MÓVIL CON BOTÓN DE SUMA TOTAL RÁPIDO -->
+    <!-- BARRA FLOTANTE INFERIOR EN MÓVIL -->
     <div class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-navy-950/95 backdrop-blur-md border-t border-gold-500/35 px-4 py-2.5 flex items-center justify-between gap-3">
       <div>
         <span class="block text-[10px] uppercase tracking-wider text-ivory-50/60 font-semibold">Recaudado Aprobado</span>
@@ -348,13 +470,12 @@
           <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400">Balance Financiero</span>
           <h2 class="font-serif text-2xl font-bold text-ivory-50 mt-0.5">Suma Total de Ventas</h2>
         </div>
-        <button type="button" onclick="closeTotalModal()" class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-ivory-50 font-bold flex items-center justify-center">
+        <button type="button" onclick="closeModal('totalModal')" class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-ivory-50 font-bold flex items-center justify-center">
           ✕
         </button>
       </div>
 
       <div class="mt-5 space-y-4">
-        <!-- Bloque principal recaudado -->
         <div class="rounded-2xl bg-gradient-to-r from-navy-950 to-navy-800 border border-gold-500/50 p-5 flex items-center justify-between">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Suma Total Aprobada</span>
@@ -363,7 +484,6 @@
           <div id="modalApprovedSum" class="font-serif text-3xl font-bold text-emerald-400">$0.00</div>
         </div>
 
-        <!-- Pendientes y Filtro actual -->
         <div class="grid grid-cols-2 gap-3">
           <div class="rounded-xl bg-navy-850 border border-amber-400/30 p-3.5">
             <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">En Pendientes</span>
@@ -377,13 +497,11 @@
           </div>
         </div>
 
-        <!-- Desglose por las 3 Carpetas (Solo Aprobadas) -->
         <div class="rounded-xl bg-navy-950/70 border border-ivory-50/10 p-4 space-y-2.5">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-gold-400">Recaudado por Carpeta (Aprobadas)</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-gold-400">Recaudado por Carpeta y Promoción (Aprobadas)</h3>
           <div id="modalFolderBreakdown" class="space-y-2 text-xs sm:text-sm"></div>
         </div>
 
-        <!-- Desglose Ecuador vs Internacional (Solo Aprobadas) -->
         <div class="rounded-xl bg-navy-950/70 border border-ivory-50/10 p-4 space-y-2">
           <h3 class="text-xs font-bold uppercase tracking-wider text-gold-400">Recaudado por Origen (Aprobadas)</h3>
           <div class="flex justify-between text-xs sm:text-sm py-1 border-b border-ivory-50/10">
@@ -399,19 +517,158 @@
 
       <div class="mt-6 flex gap-3">
         <button type="button" onclick="exportToCSV()" class="flex-1 py-3 px-4 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 font-bold text-xs sm:text-sm transition">
-          Descargar Reporte CSV
+          Descargar CSV
         </button>
-        <button type="button" onclick="closeTotalModal()" class="py-3 px-5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-xs sm:text-sm">
+        <button type="button" onclick="closeModal('totalModal')" class="py-3 px-5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-xs sm:text-sm">
           Cerrar
         </button>
       </div>
     </div>
   </div>
 
+  <!-- MODAL: AGREGAR / EDITAR CUENTA BANCARIA -->
+  <div id="bankModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-navy-900 border border-gold-500/50 rounded-2xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-gold-500/20">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Datos de Pago · Ecuador</span>
+          <h3 id="bankModalTitle" class="font-serif text-xl font-bold text-ivory-50 mt-0.5">Agregar Cuenta Bancaria</h3>
+        </div>
+        <button type="button" onclick="closeModal('bankModal')" class="w-8 h-8 rounded-lg bg-navy-800 text-ivory-50 font-bold">✕</button>
+      </div>
+
+      <div class="mt-3">
+        <span class="block text-[11px] text-ivory-50/65 mb-1.5">Atajo rápido de banco:</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="fillBankPreset('Banco de Loja')" class="px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 border border-gold-500/35 text-gold-400 text-xs font-semibold">Banco de Loja</button>
+          <button type="button" onclick="fillBankPreset('Banco Pichincha')" class="px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 border border-ivory-50/15 text-ivory-50 text-xs font-semibold">Banco Pichincha</button>
+          <button type="button" onclick="fillBankPreset('Banco Guayaquil')" class="px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 border border-ivory-50/15 text-ivory-50 text-xs font-semibold">Banco Guayaquil</button>
+          <button type="button" onclick="fillBankPreset('Cooperativa JEP')" class="px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 border border-ivory-50/15 text-ivory-50 text-xs font-semibold">Coop. JEP</button>
+        </div>
+      </div>
+
+      <form onsubmit="saveBankForm(event)" class="mt-4 space-y-3.5">
+        <input type="hidden" id="bankIdInput" />
+
+        <div>
+          <label class="block text-xs font-semibold text-gold-400 mb-1">Banco o Cooperativa *</label>
+          <input id="bankNameInput" type="text" required placeholder="Ej. Banco de Loja" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 focus:outline-none focus:border-gold-400" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gold-400 mb-1">Tipo de Cuenta *</label>
+            <select id="bankTypeInput" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 focus:outline-none focus:border-gold-400">
+              <option value="Cuenta de Ahorros">Cuenta de Ahorros</option>
+              <option value="Cuenta Corriente">Cuenta Corriente</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gold-400 mb-1">Número de Cuenta *</label>
+            <input id="bankNumberInput" type="text" required placeholder="Ej. 2901234567" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 font-mono focus:outline-none focus:border-gold-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gold-400 mb-1">Titular de la Cuenta *</label>
+          <input id="bankHolderInput" type="text" required value="Letty Cecilia Córdova Paladines" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 focus:outline-none focus:border-gold-400" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gold-400 mb-1">Cédula / RUC *</label>
+            <input id="bankCedulaInput" type="text" required value="1103633846" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 font-mono focus:outline-none focus:border-gold-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gold-400 mb-1">Nota / Correo (opcional)</label>
+            <input id="bankNoteInput" type="text" placeholder="Opcional" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 focus:outline-none focus:border-gold-400" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closeModal('bankModal')" class="flex-1 py-2.5 px-4 rounded-xl bg-navy-800 text-ivory-50 font-semibold text-xs sm:text-sm">Cancelar</button>
+          <button id="saveBankBtn" type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-extrabold text-xs sm:text-sm">Guardar Cuenta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AGREGAR TESTIMONIO MANUAL -->
+  <div id="testimonialModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-navy-900 border border-gold-500/50 rounded-2xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-gold-500/20">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Reseña Profesional</span>
+          <h3 class="font-serif text-xl font-bold text-ivory-50 mt-0.5">Registrar Testimonio</h3>
+        </div>
+        <button type="button" onclick="closeModal('testimonialModal')" class="w-8 h-8 rounded-lg bg-navy-800 text-ivory-50 font-bold">✕</button>
+      </div>
+
+      <form onsubmit="saveManualTestimonial(event)" class="mt-4 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-gold-400 mb-1">Nombre del Colega *</label>
+          <input id="testNameInput" type="text" required placeholder="Ej. Lic. Andrea Cevallos" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gold-400 mb-1">Cargo / Especialidad y Ciudad *</label>
+          <input id="testRoleInput" type="text" required placeholder="Ej. Trabajadora Social · Cuenca, Ecuador" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 focus:outline-none focus:border-gold-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gold-400 mb-1">Carpeta</label>
+            <select id="testFolderInput" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-xs sm:text-sm text-ivory-50 focus:outline-none focus:border-gold-400">
+              <option value="25 Libros · Trabajo Social Forense">Forense (25 Libros)</option>
+              <option value="54 Libros · Trabajo Social Familiar">Familiar (54 Libros)</option>
+              <option value="Artículos · Práctica Pericial Social">Artículos Práctica Pericial</option>
+              <option value="Promoción 3 Carpetas Completas">Promoción 3 Carpetas</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gold-400 mb-1">Estrellas</label>
+            <select id="testStarsInput" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-gold-400 font-bold focus:outline-none focus:border-gold-400">
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gold-400 mb-1">Comentario *</label>
+          <textarea id="testCommentInput" rows="3" required maxlength="420" placeholder="Escribe el comentario del colega..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 focus:outline-none focus:border-gold-400"></textarea>
+        </div>
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closeModal('testimonialModal')" class="flex-1 py-2.5 px-4 rounded-xl bg-navy-800 text-ivory-50 font-semibold text-xs sm:text-sm">Cancelar</button>
+          <button id="saveTestBtn" type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-extrabold text-xs sm:text-sm">Publicar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CAMBIAR CONTRASEÑA DEL PANEL -->
+  <div id="passwordModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-navy-900 border border-gold-500/50 rounded-2xl p-6 shadow-2xl">
+      <h3 class="font-serif text-xl font-bold text-ivory-50">Cambiar Contraseña</h3>
+      <p class="text-xs text-ivory-50/70 mt-1">Se actualizará automáticamente en la pestaña <code>Config</code> de tu Google Sheets.</p>
+      <form onsubmit="submitPasswordChange(event)" class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-gold-400 mb-1">Contraseña actual *</label>
+          <input id="currPassInput" type="password" required class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gold-400 mb-1">Nueva contraseña *</label>
+          <input id="newPassInput" type="password" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-ivory-50/20 text-sm text-ivory-50 focus:outline-none focus:border-gold-400" />
+        </div>
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closeModal('passwordModal')" class="flex-1 py-2.5 px-4 rounded-xl bg-navy-800 text-ivory-50 font-semibold text-xs sm:text-sm">Cancelar</button>
+          <button id="savePassBtn" type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-gold-400 text-navy-950 font-extrabold text-xs sm:text-sm">Guardar Clave</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL DE CONFIRMACIÓN PARA ELIMINAR -->
   <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
     <div class="w-full max-w-sm bg-navy-900 border border-red-400/50 rounded-2xl p-6 shadow-2xl">
-      <h3 class="font-serif text-xl font-bold text-ivory-50">¿Eliminar esta petición?</h3>
+      <h3 id="confirmDeleteTitle" class="font-serif text-xl font-bold text-ivory-50">¿Confirmar eliminación?</h3>
       <p id="confirmDeleteText" class="text-xs sm:text-sm text-ivory-50/75 mt-2 leading-relaxed"></p>
       <div class="mt-5 flex gap-2.5">
         <button type="button" onclick="closeDeleteModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-navy-800 hover:bg-navy-700 text-ivory-50 font-semibold text-xs sm:text-sm">
@@ -424,7 +681,7 @@
     </div>
   </div>
 
-  <!-- CONTENEDOR DE NOTIFICACIONES (TOASTS) -->
+  <!-- TOASTS -->
   <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
 
   <script>
@@ -435,16 +692,20 @@
     const FOLDER_META = {
       forense: { label: 'Forense (25 Libros)', color: 'bg-gold-500/20 text-gold-400 border-gold-500/40' },
       familiar: { label: 'Familiar (54 Libros)', color: 'bg-sky-500/20 text-sky-300 border-sky-400/40' },
-      articulos: { label: 'Artículos Periciales (~115)', color: 'bg-purple-500/20 text-purple-300 border-purple-400/40' }
+      articulos: { label: 'Artículos · Práctica Pericial', color: 'bg-purple-500/20 text-purple-300 border-purple-400/40' },
+      combo: { label: '★ Promo 3 Carpetas ($45)', color: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50' }
     };
 
     const appState = {
+      activeTab: 'sales',
       allSales: [],
       filteredSales: [],
+      banks: [],
+      testimonials: [],
       statusFilter: 'all',
       folderFilter: 'all',
       searchQuery: '',
-      pendingDeleteRow: null,
+      deleteCallback: null,
       busyRows: new Set()
     };
 
@@ -459,6 +720,24 @@
 
     function formatMoney(num) {
       return '$' + (Number(num) || 0).toFixed(2);
+    }
+
+    function getToken() {
+      return sessionStorage.getItem(AUTH_TOKEN_KEY) || '';
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, token: getToken() })
+      });
+      const data = await res.json();
+      if (data.authError) {
+        lockPanel();
+        throw new Error(data.error || 'Sesión expirada.');
+      }
+      return data;
     }
 
     function showToast(msg, type = 'ok') {
@@ -478,7 +757,7 @@
         el.style.opacity = '0';
         el.style.transform = 'translateY(-6px)';
         setTimeout(() => el.remove(), 260);
-      }, 3200);
+      }, 3300);
     }
 
     async function copyText(text, label) {
@@ -495,52 +774,39 @@
           document.execCommand('copy');
           document.body.removeChild(ta);
         }
-        showToast(`${label} copiado: ${clean}`);
+        showToast(`${label} copiado`);
       } catch (e) {
         showToast('No se pudo copiar automáticamente.', 'err');
       }
     }
 
-    async function trackWesternUnion(mtcn) {
-      await copyText(mtcn, 'Código MTCN');
-      window.open(WU_TRACK_URL, '_blank', 'noopener');
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
-    function extractWhatsAppUrl(metodoStr, clienteStr) {
-      const match = String(metodoStr || '').match(/WA\s+([+\d\s-]{7,18})/i);
-      if (!match) return '';
-      let digits = match[1].replace(/\D/g, '');
-      if (!digits) return '';
-      if (digits.length === 10 && digits.startsWith('0')) {
-        digits = '593' + digits.slice(1);
-      }
-      const msg = `Hola ${clienteStr || ''}, le saluda T.S. Letty Cecilia Córdova Paladines respecto a su solicitud de la Biblioteca Digital.`;
-      return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
-    function isWesternUnionSale(sale) {
-      const m = String(sale.metodo || '').toLowerCase();
-      const ref = String(sale.referencia || '').trim();
-      return m.includes('western') || (/^\d{10}$/.test(ref) && String(sale.pais || '').toLowerCase() !== 'ecuador');
+    // CAMBIO ENTRE LOS 3 MÓDULOS DEL PANEL
+    function switchMainTab(tab) {
+      appState.activeTab = tab;
+      ['sales', 'banks', 'testimonials'].forEach(t => {
+        document.getElementById('section-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('navTab-' + t);
+        if (t === tab) {
+          btn.className = 'shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-gold-400 text-navy-950 shadow';
+        } else {
+          btn.className = 'shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-navy-900 text-ivory-50/85 border border-ivory-50/15 hover:border-gold-400/60';
+        }
+      });
     }
 
-    function getFolderBadgeInfo(sale) {
-      const key = sale.carpetaKey || 'forense';
-      return FOLDER_META[key] || { label: sale.carpeta || 'Forense (25 Libros)', color: FOLDER_META.forense.color };
-    }
-
-    function getStatusBadgeHtml(estado) {
-      const st = ['Pendiente', 'Aprobada', 'Desaprobada'].includes(estado) ? estado : 'Pendiente';
-      if (st === 'Aprobada') {
-        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">✓ Aprobada</span>';
-      }
-      if (st === 'Desaprobada') {
-        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-400/35">✕ Desaprobada</span>';
-      }
-      return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">● Pendiente</span>';
-    }
-
-    // SESIÓN Y LOGIN
+    // LOGIN Y SESIÓN
     function togglePasswordVisibility() {
       const input = document.getElementById('passInput');
       const btn = document.getElementById('togglePassBtn');
@@ -553,11 +819,24 @@
       }
     }
 
+    async function pingBackendSheets() {
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=ping`);
+        const data = await res.json();
+        if (data && data.needsPasswordConfig) {
+          document.getElementById('lockError').textContent =
+            'Aviso: Ya se creó la pestaña "Config" en tu Google Sheets. Pon tu clave en la celda B2 antes de entrar.';
+        }
+      } catch (e) {}
+    }
+
     function checkSession() {
-      if (sessionStorage.getItem(AUTH_TOKEN_KEY)) {
+      if (getToken()) {
         document.getElementById('lockScreen').classList.add('hidden');
         document.getElementById('panelApp').classList.remove('hidden');
-        loadSales(false);
+        loadOverview(false);
+      } else {
+        pingBackendSheets();
       }
     }
 
@@ -570,7 +849,7 @@
 
       if (!password) return;
       btnEl.disabled = true;
-      btnEl.textContent = 'Verificando clave...';
+      btnEl.textContent = 'Verificando...';
       errEl.textContent = '';
 
       try {
@@ -585,7 +864,7 @@
         inputEl.value = '';
         document.getElementById('lockScreen').classList.add('hidden');
         document.getElementById('panelApp').classList.remove('hidden');
-        loadSales(false);
+        loadOverview(false);
       } catch (err) {
         errEl.textContent = err.message || 'No se pudo verificar la contraseña.';
       } finally {
@@ -601,16 +880,44 @@
       document.getElementById('lockScreen').classList.remove('hidden');
     }
 
-    // CARGA DE VENTAS
-    async function loadSales(silent = false) {
+    function openPasswordModal() {
+      document.getElementById('currPassInput').value = '';
+      document.getElementById('newPassInput').value = '';
+      openModal('passwordModal');
+    }
+
+    async function submitPasswordChange(e) {
+      e.preventDefault();
+      const btn = document.getElementById('savePassBtn');
+      btn.disabled = true;
+      btn.textContent = 'Guardando...';
+      try {
+        const data = await apiPost({
+          action: 'change_password',
+          currentPassword: document.getElementById('currPassInput').value.trim(),
+          newPassword: document.getElementById('newPassInput').value.trim()
+        });
+        if (!data.ok) throw new Error(data.error || 'No se pudo cambiar la clave');
+        closeModal('passwordModal');
+        showToast('Contraseña actualizada en Google Sheets.');
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Guardar Clave';
+      }
+    }
+
+    // CARGA GENERAL (VENTAS + BANCOS + TESTIMONIOS)
+    async function loadOverview(silent = false) {
       const refreshIcon = document.getElementById('refreshIcon');
       const stateBox = document.getElementById('stateMessageBox');
       refreshIcon.classList.add('spin-anim');
 
       if (!silent && appState.allSales.length === 0) {
         stateBox.classList.remove('hidden');
-        document.getElementById('stateMessageTitle').textContent = 'Cargando peticiones...';
-        document.getElementById('stateMessageSub').textContent = 'Sincronizando con Google Sheets';
+        document.getElementById('stateMessageTitle').textContent = 'Cargando panel...';
+        document.getElementById('stateMessageSub').textContent = 'Sincronizando ventas, bancos y testimonios';
       }
 
       try {
@@ -620,28 +927,61 @@
 
         appState.allSales = (data.sales || []).map(s => ({
           ...s,
-          monto: Number(s.monto) || 18,
+          monto: Number(s.monto) || (s.carpetaKey === 'combo' ? 45 : 18),
           estado: ['Pendiente', 'Aprobada', 'Desaprobada'].includes(s.estado) ? s.estado : 'Pendiente',
           carpetaKey: s.carpetaKey || 'forense'
         }));
 
+        appState.banks = data.banks || [];
+        appState.testimonials = data.testimonials || [];
+
         const nowStr = new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' });
-        document.getElementById('syncStatusText').textContent = `Actualizado a las ${nowStr} · ${appState.allSales.length} registros`;
+        document.getElementById('syncStatusText').textContent = `Actualizado ${nowStr} · ${appState.allSales.length} peticiones`;
 
         applyFiltersAndRender();
+        renderBanks();
+        renderTestimonials();
       } catch (err) {
-        showToast('Error al cargar: ' + err.message, 'err');
-        if (appState.allSales.length === 0) {
-          stateBox.classList.remove('hidden');
-          document.getElementById('stateMessageTitle').textContent = 'No se pudieron cargar las peticiones';
-          document.getElementById('stateMessageSub').textContent = err.message;
-        }
+        showToast('Error al sincronizar: ' + err.message, 'err');
       } finally {
         refreshIcon.classList.remove('spin-anim');
       }
     }
 
-    // FILTROS Y CÁLCULOS DE SUMA TOTAL
+    // UTILIDADES DE VENTAS
+    function extractWhatsAppUrl(metodoStr, clienteStr) {
+      const match = String(metodoStr || '').match(/WA\s+([+\d\s-]{7,18})/i);
+      if (!match) return '';
+      let digits = match[1].replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.length === 10 && digits.startsWith('0')) {
+        digits = '593' + digits.slice(1);
+      }
+      const msg = `Hola ${clienteStr || ''}, le saluda T.S. Letty Cecilia Córdova Paladines respecto a su solicitud en la Biblioteca Digital.`;
+      return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function isWesternUnionSale(sale) {
+      const m = String(sale.metodo || '').toLowerCase();
+      const ref = String(sale.referencia || '').trim();
+      return m.includes('western') || (/^\d{10}$/.test(ref) && String(sale.pais || '').toLowerCase() !== 'ecuador');
+    }
+
+    function getFolderBadgeInfo(sale) {
+      const key = sale.carpetaKey || 'forense';
+      return FOLDER_META[key] || { label: sale.carpeta || 'Forense (25 Libros)', color: FOLDER_META.forense.color };
+    }
+
+    function getStatusBadgeHtml(estado) {
+      if (estado === 'Aprobada') {
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">✓ Aprobada</span>';
+      }
+      if (estado === 'Desaprobada') {
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-400/35">✕ Desaprobada</span>';
+      }
+      return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">● Pendiente</span>';
+    }
+
     function setStatusFilter(status) {
       appState.statusFilter = status;
       document.querySelectorAll('.status-pill').forEach(btn => {
@@ -687,13 +1027,14 @@
       let intlSum = 0, intlCount = 0;
 
       const byFolder = {
-        forense: { count: 0, sum: 0, name: 'Carpeta 1 · Forense (25 Libros)' },
-        familiar: { count: 0, sum: 0, name: 'Carpeta 2 · Familiar (54 Libros)' },
-        articulos: { count: 0, sum: 0, name: 'Carpeta 3 · Artículos (~115)' }
+        forense: { count: 0, sum: 0, name: 'Carpeta 1 · Trabajo Social Forense ($18)' },
+        familiar: { count: 0, sum: 0, name: 'Carpeta 2 · Trabajo Social Familiar ($18)' },
+        articulos: { count: 0, sum: 0, name: 'Carpeta 3 · Artículos Práctica Pericial ($18)' },
+        combo: { count: 0, sum: 0, name: 'Promoción 3 Carpetas Completas ($45)' }
       };
 
       all.forEach(s => {
-        const amt = Number(s.monto) || 18;
+        const amt = Number(s.monto) || (s.carpetaKey === 'combo' ? 45 : 18);
         if (s.estado === 'Aprobada') {
           approvedSum += amt;
           approvedCount++;
@@ -718,7 +1059,6 @@
 
       const filteredSum = filtered.reduce((acc, s) => acc + (Number(s.monto) || 18), 0);
 
-      // Carpeta líder
       let topFolder = null;
       Object.values(byFolder).forEach(f => {
         if (!topFolder || f.sum > topFolder.sum) topFolder = f;
@@ -742,8 +1082,12 @@
       };
     }
 
-    function updateKPIsAndCounts() {
+    function updateKPIsAndBadges() {
       const stats = computeFinancialStats();
+
+      document.getElementById('navBadgePending').textContent = stats.pendingCount;
+      document.getElementById('navBadgeBanks').textContent = appState.banks.filter(b => b.activa).length;
+      document.getElementById('navBadgeTestimonials').textContent = appState.testimonials.filter(t => t.visible).length;
 
       document.getElementById('count-all').textContent = stats.totalCount;
       document.getElementById('count-Pendiente').textContent = stats.pendingCount;
@@ -762,8 +1106,8 @@
       document.getElementById('mobileBottomTotal').textContent = `${formatMoney(stats.approvedSum)} USD`;
 
       if (stats.topFolder && stats.topFolder.count > 0) {
-        document.getElementById('kpiTopFolder').textContent = stats.topFolder.name.replace(/^Carpeta \d · /, '');
-        document.getElementById('kpiTopFolderSub').textContent = `${stats.topFolder.count} vendidas (${formatMoney(stats.topFolder.sum)})`;
+        document.getElementById('kpiTopFolder').textContent = stats.topFolder.name.replace(/^Carpeta \d · /, '').replace(/\s\(\$\d+\)$/, '');
+        document.getElementById('kpiTopFolderSub').textContent = `${stats.topFolder.count} ventas (${formatMoney(stats.topFolder.sum)})`;
       } else {
         document.getElementById('kpiTopFolder').textContent = '—';
         document.getElementById('kpiTopFolderSub').textContent = 'Sin aprobaciones aún';
@@ -785,7 +1129,7 @@
         <div class="flex items-center justify-between py-1.5 border-b border-ivory-50/10 last:border-b-0">
           <div>
             <span class="font-semibold text-ivory-50 block">${escapeHtml(f.name)}</span>
-            <span class="text-[11px] text-ivory-50/60">${f.count} ${f.count === 1 ? 'carpeta entregada' : 'carpetas entregadas'}</span>
+            <span class="text-[11px] text-ivory-50/60">${f.count} ${f.count === 1 ? 'entrega aprobada' : 'entregas aprobadas'}</span>
           </div>
           <span class="font-bold text-gold-400">${formatMoney(f.sum)}</span>
         </div>
@@ -794,15 +1138,7 @@
       document.getElementById('modalEcSum').textContent = `${formatMoney(stats.ecSum)} (${stats.ecCount})`;
       document.getElementById('modalIntlSum').textContent = `${formatMoney(stats.intlSum)} (${stats.intlCount})`;
 
-      const modal = document.getElementById('totalModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeTotalModal() {
-      const modal = document.getElementById('totalModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      openModal('totalModal');
     }
 
     function applyFiltersAndRender() {
@@ -819,11 +1155,10 @@
         return true;
       });
 
-      updateKPIsAndCounts();
+      updateKPIsAndBadges();
       renderSalesViews();
     }
 
-    // RENDERIZADO DUAL: TARJETAS MÓVIL + TABLA PC
     function renderSalesViews() {
       const sales = appState.filteredSales;
       const stateBox = document.getElementById('stateMessageBox');
@@ -848,10 +1183,10 @@
       stateBox.classList.add('hidden');
       desktopWrapper.classList.remove('lg:hidden');
 
-      // 1. RENDER TARJETAS PARA MÓVIL / TABLET
+      // TARJETAS MÓVIL / TABLET
       mobileContainer.innerHTML = sales.map(s => {
         const isApproved = s.estado === 'Aprobada';
-        const isBusy = appState.busyRows.has(s.rowNumber);
+        const isBusy = appState.busyRows.has(s.id);
         const folderInfo = getFolderBadgeInfo(s);
         const isWU = isWesternUnionSale(s);
         const waUrl = extractWhatsAppUrl(s.metodo, s.cliente);
@@ -859,13 +1194,11 @@
         return `
           <article class="bg-navy-850/95 border ${isApproved ? 'border-emerald-500/35' : 'border-gold-500/30'} rounded-2xl p-4 shadow-xl flex flex-col justify-between space-y-3.5">
             <div class="space-y-2.5">
-              <!-- Fila superior: Estado + Monto -->
               <div class="flex items-center justify-between gap-2">
                 ${getStatusBadgeHtml(s.estado)}
                 <span class="font-serif text-lg font-bold text-gold-400">${formatMoney(s.monto)} USD</span>
               </div>
 
-              <!-- Carpeta + Fecha -->
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold border ${folderInfo.color}">
                   ${escapeHtml(folderInfo.label)}
@@ -873,7 +1206,6 @@
                 <span class="text-[11px] text-ivory-50/55">${escapeHtml(s.fecha)}</span>
               </div>
 
-              <!-- Cliente y País/Método -->
               <div class="pt-1">
                 <h3 class="font-serif text-base font-bold text-ivory-50 leading-snug break-words">
                   ${escapeHtml(s.cliente || 'Sin nombre')}
@@ -883,22 +1215,16 @@
                 </p>
               </div>
 
-              <!-- Caja interactiva: Gmail -->
               <div class="rounded-xl bg-navy-950/80 border border-ivory-50/10 p-2.5 flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <span class="block text-[10px] uppercase tracking-wider text-ivory-50/50 font-semibold">Gmail para Drive</span>
                   <span class="block text-xs font-semibold text-ivory-50 break-all">${escapeHtml(s.gmail)}</span>
                 </div>
-                <button
-                  type="button"
-                  onclick="copyByRow(${s.rowNumber}, 'gmail')"
-                  class="shrink-0 px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-400 text-[11px] font-bold"
-                >
+                <button type="button" onclick="copyBySaleId('${s.id}', 'gmail')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-400 text-[11px] font-bold">
                   Copiar
                 </button>
               </div>
 
-              <!-- Caja interactiva: Comprobante / MTCN -->
               <div class="rounded-xl bg-navy-950/80 border border-ivory-50/10 p-2.5 flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <span class="block text-[10px] uppercase tracking-wider text-ivory-50/50 font-semibold">
@@ -907,20 +1233,12 @@
                   <span class="block font-mono text-xs sm:text-sm font-bold text-gold-400 break-all">${escapeHtml(s.referencia)}</span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onclick="copyByRow(${s.rowNumber}, 'referencia')"
-                    class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-ivory-50/15 text-ivory-50 text-[11px] font-semibold"
-                  >
+                  <button type="button" onclick="copyBySaleId('${s.id}', 'referencia')" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-ivory-50/15 text-ivory-50 text-[11px] font-semibold">
                     Copiar
                   </button>
                   ${isWU ? `
-                    <button
-                      type="button"
-                      onclick="trackWUByRow(${s.rowNumber})"
-                      class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-[11px] font-bold"
-                    >
-                      Rastrear WU
+                    <button type="button" onclick="trackWUBySaleId('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-[11px] font-bold">
+                      WU ↗
                     </button>
                   ` : ''}
                 </div>
@@ -929,18 +1247,17 @@
               ${waUrl ? `
                 <div>
                   <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200">
-                    <span>💬 Escribir al WhatsApp del comprador</span>
+                    <span>Escribir al WhatsApp del comprador →</span>
                   </a>
                 </div>
               ` : ''}
             </div>
 
-            <!-- Botones de Acción Móvil -->
             <div class="pt-3 border-t border-ivory-50/10 grid grid-cols-3 gap-2">
               <button
                 type="button"
                 ${isApproved || isBusy ? 'disabled' : ''}
-                onclick="updateStatus(${s.rowNumber}, 'Aprobada')"
+                onclick="updateSaleStatus('${s.id}', ${s.rowNumber}, 'Aprobada')"
                 class="py-2.5 px-2 rounded-xl font-bold text-xs text-white transition ${
                   isApproved
                     ? 'bg-emerald-800/40 text-emerald-300/70 border border-emerald-500/30 cursor-not-allowed'
@@ -953,7 +1270,7 @@
               <button
                 type="button"
                 ${isBusy ? 'disabled' : ''}
-                onclick="updateStatus(${s.rowNumber}, 'Desaprobada')"
+                onclick="updateSaleStatus('${s.id}', ${s.rowNumber}, 'Desaprobada')"
                 class="py-2.5 px-2 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-white font-bold text-xs transition disabled:opacity-50"
               >
                 Desaprobar
@@ -962,7 +1279,7 @@
               <button
                 type="button"
                 ${isBusy ? 'disabled' : ''}
-                onclick="askDeleteSale(${s.rowNumber})"
+                onclick="askDeleteSale('${s.id}', ${s.rowNumber})"
                 class="py-2.5 px-2 rounded-xl bg-red-600/90 hover:bg-red-500 text-white font-bold text-xs transition disabled:opacity-50"
               >
                 Eliminar
@@ -972,10 +1289,10 @@
         `;
       }).join('');
 
-      // 2. RENDER TABLA EJECUTIVA PARA PC
+      // TABLA PC
       desktopBody.innerHTML = sales.map(s => {
         const isApproved = s.estado === 'Aprobada';
-        const isBusy = appState.busyRows.has(s.rowNumber);
+        const isBusy = appState.busyRows.has(s.id);
         const folderInfo = getFolderBadgeInfo(s);
         const isWU = isWesternUnionSale(s);
         const waUrl = extractWhatsAppUrl(s.metodo, s.cliente);
@@ -985,12 +1302,12 @@
             <td class="py-3.5 px-4 text-xs text-ivory-50/75 whitespace-nowrap">${escapeHtml(s.fecha)}</td>
             <td class="py-3.5 px-4">
               <div class="font-bold text-ivory-50">${escapeHtml(s.cliente)}</div>
-              ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-emerald-300 hover:underline">💬 WhatsApp cliente</a>` : ''}
+              ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-emerald-300 hover:underline">WhatsApp cliente →</a>` : ''}
             </td>
             <td class="py-3.5 px-4">
               <div class="flex items-center gap-1.5">
                 <span class="text-xs text-ivory-50/90 break-all">${escapeHtml(s.gmail)}</span>
-                <button type="button" onclick="copyByRow(${s.rowNumber}, 'gmail')" title="Copiar Gmail" class="px-2 py-0.5 rounded bg-navy-950 hover:bg-navy-700 border border-ivory-50/15 text-[10px] font-bold text-gold-400 shrink-0">
+                <button type="button" onclick="copyBySaleId('${s.id}', 'gmail')" class="px-2 py-0.5 rounded bg-navy-950 hover:bg-navy-700 border border-ivory-50/15 text-[10px] font-bold text-gold-400 shrink-0">
                   Copiar
                 </button>
               </div>
@@ -1000,18 +1317,18 @@
                 ${escapeHtml(folderInfo.label)}
               </span>
             </td>
-            <td class="py-3.5 px-4 max-w-[210px]">
+            <td class="py-3.5 px-4 max-w-[200px]">
               <div class="font-semibold text-gold-400 text-xs">${escapeHtml(s.pais)}</div>
               <div class="text-[11px] text-ivory-50/70 truncate" title="${escapeHtml(s.metodo)}">${escapeHtml(s.metodo)}</div>
             </td>
             <td class="py-3.5 px-4">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <code class="px-2 py-0.5 rounded bg-navy-950 text-gold-400 font-mono text-xs font-bold">${escapeHtml(s.referencia)}</code>
-                <button type="button" onclick="copyByRow(${s.rowNumber}, 'referencia')" class="px-2 py-0.5 rounded bg-navy-950 hover:bg-navy-700 border border-ivory-50/15 text-[10px] font-semibold text-ivory-50">
+                <button type="button" onclick="copyBySaleId('${s.id}', 'referencia')" class="px-2 py-0.5 rounded bg-navy-950 hover:bg-navy-700 border border-ivory-50/15 text-[10px] font-semibold text-ivory-50">
                   Copiar
                 </button>
                 ${isWU ? `
-                  <button type="button" onclick="trackWUByRow(${s.rowNumber})" class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-[10px] font-bold text-amber-300">
+                  <button type="button" onclick="trackWUBySaleId('${s.id}')" class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-[10px] font-bold text-amber-300">
                     WU ↗
                   </button>
                 ` : ''}
@@ -1024,7 +1341,7 @@
                 <button
                   type="button"
                   ${isApproved || isBusy ? 'disabled' : ''}
-                  onclick="updateStatus(${s.rowNumber}, 'Aprobada')"
+                  onclick="updateSaleStatus('${s.id}', ${s.rowNumber}, 'Aprobada')"
                   class="px-3 py-1.5 rounded-lg font-bold text-xs text-white transition ${
                     isApproved
                       ? 'bg-emerald-900/40 text-emerald-300/60 border border-emerald-500/25 cursor-not-allowed'
@@ -1036,7 +1353,7 @@
                 <button
                   type="button"
                   ${isBusy ? 'disabled' : ''}
-                  onclick="updateStatus(${s.rowNumber}, 'Desaprobada')"
+                  onclick="updateSaleStatus('${s.id}', ${s.rowNumber}, 'Desaprobada')"
                   class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs transition disabled:opacity-50"
                 >
                   Desaprobar
@@ -1044,7 +1361,7 @@
                 <button
                   type="button"
                   ${isBusy ? 'disabled' : ''}
-                  onclick="askDeleteSale(${s.rowNumber})"
+                  onclick="askDeleteSale('${s.id}', ${s.rowNumber})"
                   class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition disabled:opacity-50"
                 >
                   Eliminar
@@ -1056,95 +1373,369 @@
       }).join('');
     }
 
-    // HELPERS POR FILA
-    function findSaleByRow(rowNumber) {
-      return appState.allSales.find(s => s.rowNumber === rowNumber);
+    function findSaleById(id) {
+      return appState.allSales.find(s => s.id === id);
     }
 
-    function copyByRow(rowNumber, field) {
-      const sale = findSaleByRow(rowNumber);
+    function copyBySaleId(id, field) {
+      const sale = findSaleById(id);
       if (!sale) return;
-      const label = field === 'gmail' ? 'Correo Gmail' : 'Comprobante / MTCN';
-      copyText(sale[field], label);
+      copyText(sale[field], field === 'gmail' ? 'Correo Gmail' : 'Comprobante / MTCN');
     }
 
-    function trackWUByRow(rowNumber) {
-      const sale = findSaleByRow(rowNumber);
+    async function trackWUBySaleId(id) {
+      const sale = findSaleById(id);
       if (!sale) return;
-      trackWesternUnion(sale.referencia);
+      await copyText(sale.referencia, 'Código MTCN');
+      window.open(WU_TRACK_URL, '_blank', 'noopener');
     }
 
-    // ACTUALIZAR ESTADO (APROBAR / DESAPROBAR)
-    async function updateStatus(rowNumber, estado) {
-      if (appState.busyRows.has(rowNumber)) return;
-      appState.busyRows.add(rowNumber);
+    async function updateSaleStatus(id, rowNumber, estado) {
+      if (appState.busyRows.has(id)) return;
+      appState.busyRows.add(id);
       renderSalesViews();
 
       try {
-        const url = `${APPS_SCRIPT_URL}?action=update&rowNumber=${encodeURIComponent(rowNumber)}&estado=${encodeURIComponent(estado)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'No se pudo actualizar la petición');
+        const data = await apiPost({ action: 'update', id, rowNumber, estado });
+        if (!data.ok) throw new Error(data.error || 'No se pudo actualizar');
 
         if (data.alreadyApproved) {
           showToast('Esta venta ya estaba aprobada; no se reenvió el correo.');
         } else if (estado === 'Aprobada') {
-          showToast('¡Venta aprobada! Carpeta compartida en Drive y correo enviado.');
+          const msg = data.sharedCount > 1
+            ? `¡Promoción aprobada! Se compartieron las ${data.sharedCount} carpetas en Drive y se envió el correo.`
+            : '¡Venta aprobada! Carpeta compartida en Drive y correo enviado.';
+          showToast(msg);
         } else {
-          showToast(`Estado cambiado a ${estado}.`);
+          showToast(`Estado actualizado a ${estado}.`);
         }
-        await loadSales(true);
+        await loadOverview(true);
       } catch (err) {
         showToast('Error: ' + err.message, 'err');
       } finally {
-        appState.busyRows.delete(rowNumber);
+        appState.busyRows.delete(id);
         renderSalesViews();
       }
     }
 
-    // ELIMINAR PETICIÓN CON MODAL PROPIO
-    function askDeleteSale(rowNumber) {
-      const sale = findSaleByRow(rowNumber);
+    function askDeleteSale(id, rowNumber) {
+      const sale = findSaleById(id);
       if (!sale) return;
-      appState.pendingDeleteRow = rowNumber;
-      document.getElementById('confirmDeleteText').textContent =
-        `Se borrará de Google Sheets la petición de "${sale.cliente}" (${sale.gmail}) por ${formatMoney(sale.monto)} USD. Esta acción no se puede deshacer.`;
-      const modal = document.getElementById('confirmDeleteModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      openConfirmDelete(
+        '¿Eliminar esta petición?',
+        `Se borrará de Google Sheets la petición de "${sale.cliente}" (${sale.gmail}) por ${formatMoney(sale.monto)} USD.`,
+        async () => {
+          const data = await apiPost({ action: 'delete', id, rowNumber });
+          if (!data.ok) throw new Error(data.error || 'No se pudo eliminar');
+          showToast('Petición eliminada.');
+          await loadOverview(true);
+        }
+      );
+    }
+
+    // =========================================================
+    // FUNCIONES MÓDULO 2: CUENTAS BANCARIAS
+    // =========================================================
+    function renderBanks() {
+      const grid = document.getElementById('banksGrid');
+      const emptyBox = document.getElementById('banksEmptyBox');
+
+      if (!appState.banks.length) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      grid.innerHTML = appState.banks.map(b => `
+        <article class="bg-navy-850/95 border ${b.activa ? 'border-gold-500/45' : 'border-ivory-50/15 opacity-75'} rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-400">${escapeHtml(b.tipoCuenta)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${b.activa ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-navy-950 text-ivory-50/60 border border-ivory-50/15'}">
+                ${b.activa ? '✓ Visible en Web' : 'Oculta en Web'}
+              </span>
+            </div>
+
+            <h3 class="font-serif text-xl font-bold text-ivory-50">${escapeHtml(b.banco)}</h3>
+
+            <div class="rounded-xl bg-navy-950/80 border border-ivory-50/10 p-3 space-y-1 text-xs">
+              <div class="flex justify-between gap-2">
+                <span class="text-ivory-50/60">N° de Cuenta:</span>
+                <span class="font-mono font-bold text-gold-400 text-sm">${escapeHtml(b.numeroCuenta)}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-ivory-50/60">Titular:</span>
+                <span class="font-semibold text-ivory-50 text-right">${escapeHtml(b.titular)}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-ivory-50/60">Cédula / RUC:</span>
+                <span class="font-mono text-ivory-50">${escapeHtml(b.cedula)}</span>
+              </div>
+              ${b.nota ? `
+                <div class="flex justify-between gap-2 pt-1 border-t border-ivory-50/10">
+                  <span class="text-ivory-50/60">Nota:</span>
+                  <span class="text-ivory-50/90 text-right">${escapeHtml(b.nota)}</span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-ivory-50/10 flex flex-wrap gap-2">
+            <button type="button" onclick="editBank('${b.id}')" class="flex-1 py-2 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/35 text-gold-400 font-bold text-xs transition">
+              Editar
+            </button>
+            <button type="button" onclick="toggleBank('${b.id}')" class="flex-1 py-2 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-ivory-50/15 text-ivory-50 font-bold text-xs transition">
+              ${b.activa ? 'Ocultar' : 'Mostrar'}
+            </button>
+            <button type="button" onclick="askDeleteBank('${b.id}')" class="py-2 px-3 rounded-xl bg-red-600/90 hover:bg-red-500 text-white font-bold text-xs transition">
+              Eliminar
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function fillBankPreset(name) {
+      document.getElementById('bankNameInput').value = name;
+      document.getElementById('bankNumberInput').focus();
+    }
+
+    function openBankModal() {
+      document.getElementById('bankModalTitle').textContent = 'Agregar Cuenta Bancaria';
+      document.getElementById('bankIdInput').value = '';
+      document.getElementById('bankNameInput').value = '';
+      document.getElementById('bankTypeInput').value = 'Cuenta de Ahorros';
+      document.getElementById('bankNumberInput').value = '';
+      document.getElementById('bankHolderInput').value = 'Letty Cecilia Córdova Paladines';
+      document.getElementById('bankCedulaInput').value = '1103633846';
+      document.getElementById('bankNoteInput').value = '';
+      openModal('bankModal');
+    }
+
+    function editBank(id) {
+      const b = appState.banks.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('bankModalTitle').textContent = 'Editar Cuenta Bancaria';
+      document.getElementById('bankIdInput').value = b.id;
+      document.getElementById('bankNameInput').value = b.banco;
+      document.getElementById('bankTypeInput').value = b.tipoCuenta;
+      document.getElementById('bankNumberInput').value = b.numeroCuenta;
+      document.getElementById('bankHolderInput').value = b.titular;
+      document.getElementById('bankCedulaInput').value = b.cedula;
+      document.getElementById('bankNoteInput').value = b.nota || '';
+      openModal('bankModal');
+    }
+
+    async function saveBankForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveBankBtn');
+      btn.disabled = true;
+      btn.textContent = 'Guardando...';
+
+      try {
+        const data = await apiPost({
+          action: 'save_bank',
+          id: document.getElementById('bankIdInput').value.trim(),
+          banco: document.getElementById('bankNameInput').value.trim(),
+          tipoCuenta: document.getElementById('bankTypeInput').value,
+          numeroCuenta: document.getElementById('bankNumberInput').value.trim(),
+          titular: document.getElementById('bankHolderInput').value.trim(),
+          cedula: document.getElementById('bankCedulaInput').value.trim(),
+          nota: document.getElementById('bankNoteInput').value.trim()
+        });
+        if (!data.ok) throw new Error(data.error || 'No se pudo guardar la cuenta');
+        closeModal('bankModal');
+        showToast('Cuenta bancaria guardada y sincronizada con la web.');
+        await loadOverview(true);
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Guardar Cuenta';
+      }
+    }
+
+    async function toggleBank(id) {
+      try {
+        const data = await apiPost({ action: 'toggle_bank', id });
+        if (!data.ok) throw new Error(data.error || 'Error al cambiar visibilidad');
+        showToast(data.activa ? 'Cuenta visible en la página web.' : 'Cuenta ocultada de la página web.');
+        await loadOverview(true);
+      } catch (err) {
+        showToast(err.message, 'err');
+      }
+    }
+
+    function askDeleteBank(id) {
+      const b = appState.banks.find(x => x.id === id);
+      if (!b) return;
+      openConfirmDelete(
+        '¿Eliminar cuenta bancaria?',
+        `Se quitará "${b.banco}" (${b.numeroCuenta}) de tu base de datos y de la página web.`,
+        async () => {
+          const data = await apiPost({ action: 'delete_bank', id });
+          if (!data.ok) throw new Error(data.error || 'No se pudo eliminar');
+          showToast('Cuenta bancaria eliminada.');
+          await loadOverview(true);
+        }
+      );
+    }
+
+    // =========================================================
+    // FUNCIONES MÓDULO 3: TESTIMONIOS DE COLEGAS
+    // =========================================================
+    function copyReviewFormLink() {
+      copyText(`${APPS_SCRIPT_URL}?action=opinar`, 'Enlace del formulario de testimonios');
+    }
+
+    function openManualTestimonialModal() {
+      document.getElementById('testNameInput').value = '';
+      document.getElementById('testRoleInput').value = '';
+      document.getElementById('testCommentInput').value = '';
+      openModal('testimonialModal');
+    }
+
+    async function saveManualTestimonial(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveTestBtn');
+      btn.disabled = true;
+      btn.textContent = 'Publicando...';
+      try {
+        const data = await apiPost({
+          action: 'submit_testimonial',
+          nombre: document.getElementById('testNameInput').value.trim(),
+          rolCiudad: document.getElementById('testRoleInput').value.trim(),
+          carpeta: document.getElementById('testFolderInput').value,
+          estrellas: Number(document.getElementById('testStarsInput').value) || 5,
+          comentario: document.getElementById('testCommentInput').value.trim()
+        });
+        if (!data.ok) throw new Error(data.error || 'No se pudo publicar');
+        closeModal('testimonialModal');
+        showToast('Testimonio publicado.');
+        await loadOverview(true);
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publicar';
+      }
+    }
+
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonialsGrid');
+      const emptyBox = document.getElementById('testimonialsEmptyBox');
+
+      if (!appState.testimonials.length) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      let visibleIndex = 0;
+
+      grid.innerHTML = appState.testimonials.map(t => {
+        let placementBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-navy-950 text-ivory-50/55 border border-ivory-50/15">Oculto</span>';
+        if (t.visible) {
+          visibleIndex++;
+          if (visibleIndex <= 3) {
+            placementBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">✓ Portada (Top 3)</span>';
+          } else {
+            placementBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/35">✓ En "Ver todos"</span>';
+          }
+        }
+
+        const starsStr = '★'.repeat(t.estrellas || 5) + '☆'.repeat(5 - (t.estrellas || 5));
+
+        return `
+          <article class="bg-navy-850/95 border ${t.visible ? 'border-gold-500/35' : 'border-ivory-50/10 opacity-70'} rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-gold-400 text-sm tracking-wider">${starsStr}</span>
+                ${placementBadge}
+              </div>
+
+              <p class="text-xs sm:text-sm text-ivory-50/90 italic leading-relaxed break-words">
+                "${escapeHtml(t.comentario)}"
+              </p>
+
+              <div class="pt-2 border-t border-ivory-50/10">
+                <p class="font-serif font-bold text-sm text-ivory-50">${escapeHtml(t.nombre)}</p>
+                <p class="text-[11px] text-gold-400/90">${escapeHtml(t.rolCiudad)}</p>
+                <p class="text-[10px] text-ivory-50/50 mt-0.5">${escapeHtml(t.carpeta)} · ${escapeHtml(t.fecha)}</p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-ivory-50/10 flex gap-2">
+              <button type="button" onclick="toggleTestimonial('${t.id}')" class="flex-1 py-2 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-400 font-bold text-xs transition">
+                ${t.visible ? 'Ocultar en Web' : 'Mostrar en Web'}
+              </button>
+              <button type="button" onclick="askDeleteTestimonial('${t.id}')" class="py-2 px-3 rounded-xl bg-red-600/90 hover:bg-red-500 text-white font-bold text-xs transition">
+                Eliminar
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function toggleTestimonial(id) {
+      try {
+        const data = await apiPost({ action: 'toggle_testimonial', id });
+        if (!data.ok) throw new Error(data.error || 'No se pudo actualizar');
+        showToast(data.visible ? 'Testimonio visible en la web.' : 'Testimonio ocultado de la web.');
+        await loadOverview(true);
+      } catch (err) {
+        showToast(err.message, 'err');
+      }
+    }
+
+    function askDeleteTestimonial(id) {
+      const t = appState.testimonials.find(x => x.id === id);
+      if (!t) return;
+      openConfirmDelete(
+        '¿Eliminar este testimonio?',
+        `Se eliminará permanentemente el comentario de "${t.nombre}".`,
+        async () => {
+          const data = await apiPost({ action: 'delete_testimonial', id });
+          if (!data.ok) throw new Error(data.error || 'No se pudo eliminar');
+          showToast('Testimonio eliminado.');
+          await loadOverview(true);
+        }
+      );
+    }
+
+    // MODAL GENÉRICO DE ELIMINACIÓN
+    function openConfirmDelete(title, text, onConfirm) {
+      document.getElementById('confirmDeleteTitle').textContent = title;
+      document.getElementById('confirmDeleteText').textContent = text;
+      appState.deleteCallback = onConfirm;
+      openModal('confirmDeleteModal');
     }
 
     function closeDeleteModal() {
-      appState.pendingDeleteRow = null;
-      const modal = document.getElementById('confirmDeleteModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      appState.deleteCallback = null;
+      closeModal('confirmDeleteModal');
     }
 
     document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
-      const rowNumber = appState.pendingDeleteRow;
-      if (!rowNumber) return;
+      if (!appState.deleteCallback) return;
       const btn = document.getElementById('confirmDeleteBtn');
       btn.disabled = true;
       btn.textContent = 'Eliminando...';
-
       try {
-        const url = `${APPS_SCRIPT_URL}?action=delete&rowNumber=${encodeURIComponent(rowNumber)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'No se pudo eliminar');
+        await appState.deleteCallback();
         closeDeleteModal();
-        showToast('Petición eliminada de Google Sheets.');
-        await loadSales(true);
       } catch (err) {
-        showToast('Error al eliminar: ' + err.message, 'err');
+        showToast('Error: ' + err.message, 'err');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Sí, eliminar';
       }
     });
 
-    // EXPORTAR REPORTE A EXCEL / CSV
+    // EXPORTAR CSV
     function exportToCSV() {
       const rowsToExport = appState.filteredSales.length ? appState.filteredSales : appState.allSales;
       if (!rowsToExport.length) {
@@ -1152,7 +1743,7 @@
         return;
       }
 
-      const headers = ['ID', 'Fecha', 'Cliente', 'Gmail', 'Carpeta', 'Pais', 'Metodo', 'Referencia_MTCN', 'Monto_USD', 'Estado'];
+      const headers = ['ID', 'Fecha', 'Cliente', 'Gmail', 'Seleccion', 'Pais', 'Metodo', 'Referencia_MTCN', 'Monto_USD', 'Estado'];
       const csvLines = [
         headers.join(','),
         ...rowsToExport.map(s => [
@@ -1172,9 +1763,8 @@
       const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const dateTag = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `reporte-ventas-carpetas-${dateTag}.csv`;
+      a.download = `reporte-ventas-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1182,12 +1772,11 @@
       showToast('Reporte CSV descargado.');
     }
 
-    // Cerrar modales tocando fuera
-    document.getElementById('totalModal').addEventListener('click', (e) => {
-      if (e.target.id === 'totalModal') closeTotalModal();
-    });
-    document.getElementById('confirmDeleteModal').addEventListener('click', (e) => {
-      if (e.target.id === 'confirmDeleteModal') closeDeleteModal();
+    // Cerrar modales al tocar el fondo oscuro
+    ['totalModal', 'bankModal', 'testimonialModal', 'passwordModal', 'confirmDeleteModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
     });
 
     checkSession();
